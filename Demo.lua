@@ -21,22 +21,13 @@ end
 local envTable = getEnvTable()
 
 local function httpGet(url)
-	local ok, res = pcall(function()
-		return game:HttpGet(url)
-	end)
-	if ok and type(res) == "string" and #res > 0 then
-		return res
-	end
-
 	local req = (type(request) == "function" and request)
 		or (type(http_request) == "function" and http_request)
 		or (type(http) == "table" and type(http.request) == "function" and http.request)
 		or (type(syn) == "table" and type(syn.request) == "function" and syn.request)
 
 	if req then
-		local rOk, rRes = pcall(function()
-			return req({ Url = url, Method = "GET" })
-		end)
+		local rOk, rRes = pcall(req, { Url = url, Method = "GET" })
 		if rOk and type(rRes) == "table" and type(rRes.Body) == "string" and #rRes.Body > 0 then
 			return rRes.Body
 		end
@@ -47,6 +38,17 @@ local function httpGet(url)
 	end)
 	if gOk and type(gRes) == "string" and #gRes > 0 then
 		return gRes
+	end
+
+	local ok, res = pcall(function()
+		local fn = game.HttpGet
+		if type(fn) == "function" then
+			return fn(game, url)
+		end
+		return nil
+	end)
+	if ok and type(res) == "string" and #res > 0 then
+		return res
 	end
 
 	error("HttpGet unavailable for: " .. tostring(url))
@@ -1915,7 +1917,8 @@ end
 
 local function executeKingsTech()
 	local ok, err = pcall(function()
-		loadstring(httpGet("https://raw.githubusercontent.com/JairoShiLaBu/K1NGTechLatestVersion/refs/heads/main/Obfuscated.lua"))()
+		local fn = loadstring(httpGet("https://raw.githubusercontent.com/JairoShiLaBu/K1NGTechLatestVersion/refs/heads/main/Obfuscated.lua"))
+		if fn then fn() end
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -1927,7 +1930,8 @@ end
 
 local function executeSuppaTech()
 	local ok, err = pcall(function()
-		loadstring(httpGet("https://raw.githubusercontent.com/alanbeikers9/scripts-ofuzado-actualizado/refs/heads/main/tech%20supa.lua"))()
+		local fn = loadstring(httpGet("https://raw.githubusercontent.com/alanbeikers9/scripts-ofuzado-actualizado/refs/heads/main/tech%20supa.lua"))
+		if fn then fn() end
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -1941,7 +1945,8 @@ local instantLethalUsed = false
 
 local function executeInstantLethal()
 	local ok, err = pcall(function()
-		loadstring(httpGet("https://raw.githubusercontent.com/Cyborg883/InstantLethalRevamp/refs/heads/main/Protected_6977817281150270.lua"))()
+		local fn = loadstring(httpGet("https://raw.githubusercontent.com/Cyborg883/InstantLethalRevamp/refs/heads/main/Protected_6977817281150270.lua"))
+		if fn then fn() end
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -1982,7 +1987,8 @@ local function executeInstantTwisted()
 				return string.char(c)
 			end))
 		end
-		loadstring(httpGet(d(encoded)))()
+		local fn = loadstring(httpGet(d(encoded)))
+		if fn then fn() end
 	end)
 	task.delay(1, function()
 		instantTwistedRunning = false
@@ -2002,7 +2008,8 @@ local sansTickBtn, sansCard
 
 local function executeIchoMoveset()
 	local ok, err = pcall(function()
-		loadstring(httpGet("https://raw.githubusercontent.com/sparksnaps/Ichigo-Moveset-TSB-W.I.P/refs/heads/main/Lua"))()
+		local fn = loadstring(httpGet("https://raw.githubusercontent.com/sparksnaps/Ichigo-Moveset-TSB-W.I.P/refs/heads/main/Lua"))
+		if fn then fn() end
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -2014,7 +2021,8 @@ end
 
 local function executeGokuMoveset()
 	local ok, err = pcall(function()
-		loadstring(httpGet("https://raw.githubusercontent.com/NetlessScripter/THE-Script/refs/heads/main/Goku%20Finalized"))()
+		local fn = loadstring(httpGet("https://raw.githubusercontent.com/NetlessScripter/THE-Script/refs/heads/main/Goku%20Finalized"))
+		if fn then fn() end
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -2026,7 +2034,8 @@ end
 
 local function executeNekoSukunaMoveset()
 	local ok, err = pcall(function()
-		loadstring(httpGet("https://raw.githubusercontent.com/sparksnaps/Fem-Sukuna/refs/heads/main/Lua"))()
+		local fn = loadstring(httpGet("https://raw.githubusercontent.com/sparksnaps/Fem-Sukuna/refs/heads/main/Lua"))
+		if fn then fn() end
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -2038,7 +2047,8 @@ end
 
 local function executeSansMoveset()
 	local ok, err = pcall(function()
-		loadstring(httpGet("https://pastefy.app/EU9b4abX/raw"))()
+		local fn = loadstring(httpGet("https://pastefy.app/EU9b4abX/raw"))
+		if fn then fn() end
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -2051,10 +2061,7 @@ end
 local function refreshInstantLethalUI()
 	if instantLethalCard and instantLethalCard.Set then
 		pcall(function()
-			instantLethalCard:Set({
-				Title = L("instantLethalTitle"),
-				Desc = L("instantLethalDesc"),
-			})
+			instantLethalCard:Set({ Title = L("instantLethalTitle"), Desc = L("instantLethalDesc") })
 		end)
 	end
 	if instantLethalBtn then
@@ -2069,10 +2076,7 @@ end
 local function refreshInstantTwistedUI()
 	if instantTwistedCard and instantTwistedCard.Set then
 		pcall(function()
-			instantTwistedCard:Set({
-				Title = L("instantTwistedTitle"),
-				Desc = L("instantTwistedDesc"),
-			})
+			instantTwistedCard:Set({ Title = L("instantTwistedTitle"), Desc = L("instantTwistedDesc") })
 		end)
 	end
 	if instantTwistedBtn then
@@ -2085,97 +2089,32 @@ local function refreshInstantTwistedUI()
 end
 
 local function refreshIchoUI()
-	if ichoCard and ichoCard.Set then
-		pcall(function()
-			ichoCard:Set({
-				Title = L("ichoTitle"),
-				Desc = L("ichoDesc"),
-			})
-		end)
-	end
-	if ichoTickBtn then
-		local btnText = L("ichoUseLabel")
-		pcall(function()
-			if ichoTickBtn.SetTitle then ichoTickBtn:SetTitle(btnText) end
-			if ichoTickBtn.Set then ichoTickBtn:Set({ Title = btnText }) end
-		end)
-	end
+	if ichoCard and ichoCard.Set then pcall(function() ichoCard:Set({ Title = L("ichoTitle"), Desc = L("ichoDesc") }) end) end
+	if ichoTickBtn then pcall(function() if ichoTickBtn.SetTitle then ichoTickBtn:SetTitle(L("ichoUseLabel")) end end) end
 end
 
 local function refreshGokuUI()
-	if gokuCard and gokuCard.Set then
-		pcall(function()
-			gokuCard:Set({
-				Title = L("gokuTitle"),
-				Desc = L("gokuDesc"),
-			})
-		end)
-	end
-	if gokuTickBtn then
-		local btnText = L("gokuUseLabel")
-		pcall(function()
-			if gokuTickBtn.SetTitle then gokuTickBtn:SetTitle(btnText) end
-			if gokuTickBtn.Set then gokuTickBtn:Set({ Title = btnText }) end
-		end)
-	end
+	if gokuCard and gokuCard.Set then pcall(function() gokuCard:Set({ Title = L("gokuTitle"), Desc = L("gokuDesc") }) end) end
+	if gokuTickBtn then pcall(function() if gokuTickBtn.SetTitle then gokuTickBtn:SetTitle(L("gokuUseLabel")) end end) end
 end
 
 local function refreshNekoSukunaUI()
-	if nekoSukunaCard and nekoSukunaCard.Set then
-		pcall(function()
-			nekoSukunaCard:Set({
-				Title = L("nekoSukunaTitle"),
-				Desc = L("nekoSukunaDesc"),
-			})
-		end)
-	end
-	if nekoSukunaTickBtn then
-		local btnText = L("nekoSukunaUseLabel")
-		pcall(function()
-			if nekoSukunaTickBtn.SetTitle then nekoSukunaTickBtn:SetTitle(btnText) end
-			if nekoSukunaTickBtn.Set then nekoSukunaTickBtn:Set({ Title = btnText }) end
-		end)
-	end
+	if nekoSukunaCard and nekoSukunaCard.Set then pcall(function() nekoSukunaCard:Set({ Title = L("nekoSukunaTitle"), Desc = L("nekoSukunaDesc") }) end) end
+	if nekoSukunaTickBtn then pcall(function() if nekoSukunaTickBtn.SetTitle then nekoSukunaTickBtn:SetTitle(L("nekoSukunaUseLabel")) end end) end
 end
 
 local function refreshSansUI()
-	if sansCard and sansCard.Set then
-		pcall(function()
-			sansCard:Set({
-				Title = L("sansTitle"),
-				Desc = L("sansDesc"),
-			})
-		end)
-	end
-	if sansTickBtn then
-		local btnText = L("sansUseLabel")
-		pcall(function()
-			if sansTickBtn.SetTitle then sansTickBtn:SetTitle(btnText) end
-			if sansTickBtn.Set then sansTickBtn:Set({ Title = btnText }) end
-		end)
-	end
+	if sansCard and sansCard.Set then pcall(function() sansCard:Set({ Title = L("sansTitle"), Desc = L("sansDesc") }) end) end
+	if sansTickBtn then pcall(function() if sansTickBtn.SetTitle then sansTickBtn:SetTitle(L("sansUseLabel")) end end) end
 end
 
-local Info = Window:Tab({
-	Title = L("tabInfo"),
-	Icon = "user-round",
-})
-
-local secProfile = Info:Section({
-	Title = L("secProfile"),
-	TextSize = 14,
-})
-
+local Info = Window:Tab({ Title = L("tabInfo"), Icon = "user-round" })
+local secProfile = Info:Section({ Title = L("secProfile"), TextSize = 14 })
 local accountAgeDays = LocalPlayer.AccountAge or 0
 local membershipName = tostring(LocalPlayer.MembershipType):gsub("Enum%.MembershipType%.", "")
 
 local function formatProfileDesc()
-	return string.format(
-		L("profileDesc"),
-		LocalPlayer.UserId,
-		accountAgeDays,
-		membershipName
-	)
+	return string.format(L("profileDesc"), LocalPlayer.UserId, accountAgeDays, membershipName)
 end
 
 local avatarCard = Info:Paragraph({
@@ -2199,42 +2138,17 @@ task.spawn(function()
 end)
 
 Info:Divider()
-
-local secStatusEnv = Info:Section({
-	Title = L("secStatusEnv"),
-	TextSize = 14,
-})
-
-local statusParagraph = Info:Paragraph({
-	Title = L("statusReadyTitle"),
-	Desc = L("statusReadyDesc"),
-	Image = "activity",
-})
-
-local lightingParagraph = Info:Paragraph({
-	Title = L("lightingLoadingTitle"),
-	Desc = L("lightingLoadingDesc"),
-	Image = "sparkles",
-})
-
-local versionParagraph = Info:Paragraph({
-	Title = L("versionTitle"),
-	Desc = L("versionDesc"),
-	Image = "shield",
-})
+local secStatusEnv = Info:Section({ Title = L("secStatusEnv"), TextSize = 14 })
+local statusParagraph = Info:Paragraph({ Title = L("statusReadyTitle"), Desc = L("statusReadyDesc"), Image = "activity" })
+local lightingParagraph = Info:Paragraph({ Title = L("lightingLoadingTitle"), Desc = L("lightingLoadingDesc"), Image = "sparkles" })
+local versionParagraph = Info:Paragraph({ Title = L("versionTitle"), Desc = L("versionDesc"), Image = "shield" })
 
 local lastEnvSnapshot = nil
 local function refreshStatusAndLighting()
 	if not lastEnvSnapshot then
 		pcall(function()
-			statusParagraph:Set({
-				Title = L("statusReadyTitle"),
-				Desc = L("statusReadyDesc"),
-			})
-			lightingParagraph:Set({
-				Title = L("lightingLoadingTitle"),
-				Desc = L("lightingLoadingDesc"),
-			})
+			statusParagraph:Set({ Title = L("statusReadyTitle"), Desc = L("statusReadyDesc") })
+			lightingParagraph:Set({ Title = L("lightingLoadingTitle"), Desc = L("lightingLoadingDesc") })
 		end)
 		return
 	end
@@ -2258,26 +2172,17 @@ task.spawn(function()
 		local fps = math.floor(1 / math.max(dt or (1 / 60), 1 / 240))
 		local ping = 0
 		pcall(function()
-			local net = Stats and Stats.Network
-			local items = net and net.ServerStatsItem
-			local item = items and items["Data Ping"]
-			if item then
-				ping = math.floor(item:GetValue())
-			end
+			local item = Stats and Stats.Network and Stats.Network.ServerStatsItem and Stats.Network.ServerStatsItem["Data Ping"]
+			if item then ping = math.floor(item:GetValue()) end
 		end)
-
 		local clockTime = Lighting.ClockTime
-		local brightness = Lighting.Brightness
-		local timePhase = (clockTime >= 6 and clockTime < 18) and L("dayPhase") or L("nightPhase")
-		local shadowStatus = Lighting.GlobalShadows and L("shadowsOn") or L("shadowsOff")
-
 		lastEnvSnapshot = {
 			fps = fps,
 			ping = ping,
 			clockTime = clockTime,
-			brightness = brightness,
-			timePhase = timePhase,
-			shadowStatus = shadowStatus,
+			brightness = Lighting.Brightness,
+			timePhase = (clockTime >= 6 and clockTime < 18) and L("dayPhase") or L("nightPhase"),
+			shadowStatus = Lighting.GlobalShadows and L("shadowsOn") or L("shadowsOff"),
 			ambR = math.floor(Lighting.Ambient.R * 255),
 			ambG = math.floor(Lighting.Ambient.G * 255),
 			ambB = math.floor(Lighting.Ambient.B * 255),
@@ -2287,15 +2192,8 @@ task.spawn(function()
 	end
 end)
 
-local Combat = Window:Tab({
-	Title = L("tabCombat"),
-	Icon = "swords",
-})
-
-local secCombat = Combat:Section({
-	Title = L("secCombat"),
-	TextSize = 14,
-})
+local Combat = Window:Tab({ Title = L("tabCombat"), Icon = "swords" })
+local secCombat = Combat:Section({ Title = L("secCombat"), TextSize = 14 })
 
 local targetModeCodeToLabel = {
 	random = function() return L("tmRandom") end,
@@ -2326,9 +2224,7 @@ local function getPlayerLockChoices()
 	table.clear(playerLabelToInstance)
 	local names = {}
 	local list = Players:GetPlayers()
-	table.sort(list, function(a, b)
-		return string.lower(a.DisplayName .. a.Name) < string.lower(b.DisplayName .. b.Name)
-	end)
+	table.sort(list, function(a, b) return string.lower(a.DisplayName .. a.Name) < string.lower(b.DisplayName .. b.Name) end)
 	for _, plr in ipairs(list) do
 		if plr ~= LocalPlayer and plr.Parent then
 			local label = plr.DisplayName .. " (@" .. plr.Name .. ")"
@@ -2336,9 +2232,7 @@ local function getPlayerLockChoices()
 			table.insert(names, label)
 		end
 	end
-	if #names == 0 then
-		table.insert(names, L("lockListEmpty"))
-	end
+	if #names == 0 then table.insert(names, L("lockListEmpty")) end
 	return names
 end
 
@@ -2377,11 +2271,7 @@ local function addFloatingToggleForFeature(parentTab, key, nameKey, getActiveFn,
 		end,
 	})
 
-	return {
-		floatToggle = floatTgl,
-		controller = controller,
-		nameKey = nameKey,
-	}
+	return { floatToggle = floatTgl, controller = controller, nameKey = nameKey }
 end
 
 local function setAttackState(on)
@@ -2397,13 +2287,8 @@ local function setAttackState(on)
 end
 
 attackToggle = Combat:Toggle({
-	Title = L("attackToggle"),
-	Desc = L("attackDesc"),
-	Value = combatConfig.enabled,
-	Callback = function(v)
-		if isSyncingUI then return end
-		setAttackState(v == true)
-	end,
+	Title = L("attackToggle"), Desc = L("attackDesc"), Value = combatConfig.enabled,
+	Callback = function(v) if not isSyncingUI then setAttackState(v == true) end end,
 })
 local attackFloatMeta = addFloatingToggleForFeature(Combat, "attack", "attackToggle", function() return combatConfig.enabled end, setAttackState, function() return attackToggle end)
 
@@ -2417,37 +2302,25 @@ local function setWallComboState(on)
 end
 
 wallComboToggle = Combat:Toggle({
-	Title = L("wallComboToggle"),
-	Desc = L("wallComboDesc"),
-	Value = combatConfig.wallComboAnywhere,
-	Callback = function(v)
-		if isSyncingUI then return end
-		setWallComboState(v == true)
-	end,
+	Title = L("wallComboToggle"), Desc = L("wallComboDesc"), Value = combatConfig.wallComboAnywhere,
+	Callback = function(v) if not isSyncingUI then setWallComboState(v == true) end end,
 })
 local wallComboFloatMeta = addFloatingToggleForFeature(Combat, "wallCombo", "wallComboToggle", function() return combatConfig.wallComboAnywhere end, setWallComboState, function() return wallComboToggle end)
 
 targetModeDropdown = Combat:Dropdown({
-	Title = L("targetModeDropdown"),
-	Desc = L("targetModeDesc"),
-	Values = { L("tmRandom"), L("tmNearest"), L("tmLock") },
-	Value = targetModeCodeToLabel[combatConfig.targetMode](),
+	Title = L("targetModeDropdown"), Desc = L("targetModeDesc"),
+	Values = { L("tmRandom"), L("tmNearest"), L("tmLock") }, Value = targetModeCodeToLabel[combatConfig.targetMode](),
 	Callback = function(selectedVal)
 		if isSyncingUI then return end
-		local chosen = type(selectedVal) == "table" and selectedVal[1] or selectedVal
-		combatConfig.targetMode = labelToTargetMode(chosen)
+		combatConfig.targetMode = labelToTargetMode(type(selectedVal) == "table" and selectedVal[1] or selectedVal)
 		currentTargetPlayer = nil
 		acquireNewTarget(true)
 	end,
 })
 
 lockListDropdown = Combat:Dropdown({
-	Title = L("lockListDropdown"),
-	Desc = L("lockListDesc"),
-	Values = getPlayerLockChoices(),
-	Value = getSelectedPlayerLabels(),
-	Multi = true,
-	AllowNone = true,
+	Title = L("lockListDropdown"), Desc = L("lockListDesc"),
+	Values = getPlayerLockChoices(), Value = getSelectedPlayerLabels(), Multi = true, AllowNone = true,
 	Callback = function(selectedList)
 		if isSyncingUI then return end
 		table.clear(combatConfig.selected)
@@ -2473,21 +2346,16 @@ lockListDropdown = Combat:Dropdown({
 })
 
 attachModeDropdown = Combat:Dropdown({
-	Title = L("attachModeDropdown"),
-	Desc = L("attachModeDesc"),
-	Values = { L("amBehind"), L("amOrbit"), L("amDown") },
-	Value = attachModeCodeToLabel[combatConfig.mode](),
+	Title = L("attachModeDropdown"), Desc = L("attachModeDesc"),
+	Values = { L("amBehind"), L("amOrbit"), L("amDown") }, Value = attachModeCodeToLabel[combatConfig.mode](),
 	Callback = function(selectedVal)
 		if isSyncingUI then return end
-		local chosen = type(selectedVal) == "table" and selectedVal[1] or selectedVal
-		combatConfig.mode = labelToAttachMode(chosen)
+		combatConfig.mode = labelToAttachMode(type(selectedVal) == "table" and selectedVal[1] or selectedVal)
 	end,
 })
 
 distanceSlider = Combat:Slider({
-	Title = L("distanceSlider"),
-	Desc = L("distanceDesc"),
-	Step = 0.5,
+	Title = L("distanceSlider"), Desc = L("distanceDesc"), Step = 0.5,
 	Value = { Min = 0, Max = 50, Default = combatConfig.distance },
 	Callback = function(val)
 		combatConfig.distance = math.clamp(tonumber(val) or 5, 0, 50)
@@ -2496,9 +2364,7 @@ distanceSlider = Combat:Slider({
 })
 
 heightSlider = Combat:Slider({
-	Title = L("heightSlider"),
-	Desc = L("heightDesc"),
-	Step = 0.5,
+	Title = L("heightSlider"), Desc = L("heightDesc"), Step = 0.5,
 	Value = { Min = -20, Max = 20, Default = combatConfig.height },
 	Callback = function(val)
 		combatConfig.height = math.clamp(tonumber(val) or 1.5, -20, 20)
@@ -2507,62 +2373,24 @@ heightSlider = Combat:Slider({
 })
 
 orbitSpeedSlider = Combat:Slider({
-	Title = L("orbitSpeedSlider"),
-	Desc = L("orbitSpeedDesc"),
-	Step = 0.5,
+	Title = L("orbitSpeedSlider"), Desc = L("orbitSpeedDesc"), Step = 0.5,
 	Value = { Min = 1, Max = 30, Default = combatConfig.orbitSpeed },
-	Callback = function(val)
-		combatConfig.orbitSpeed = math.clamp(tonumber(val) or 5, 1, 30)
-	end,
+	Callback = function(val) combatConfig.orbitSpeed = math.clamp(tonumber(val) or 5, 1, 30) end,
 })
 
-local TechHelp = Window:Tab({
-	Title = L("tabTechHelp"),
-	Icon = "sparkles",
-})
-
-local secTechHelp = TechHelp:Section({
-	Title = L("secTechHelp"),
-	TextSize = 14,
-})
-
-kingsTechBtn = TechHelp:Button({
-	Title = L("kingsTechTitle"),
-	Desc = L("kingsTechDesc"),
-	Callback = function()
-		executeKingsTech()
-	end,
-})
-
+local TechHelp = Window:Tab({ Title = L("tabTechHelp"), Icon = "sparkles" })
+local secTechHelp = TechHelp:Section({ Title = L("secTechHelp"), TextSize = 14 })
+kingsTechBtn = TechHelp:Button({ Title = L("kingsTechTitle"), Desc = L("kingsTechDesc"), Callback = executeKingsTech })
 kingsTechKeyBtn = TechHelp:Button({
-	Title = L("kingsTechKeyTitle"),
-	Desc = L("kingsTechKeyDesc"),
+	Title = L("kingsTechKeyTitle"), Desc = L("kingsTechKeyDesc"),
 	Callback = function()
-		if copyToClipboard(KING_TECH_KEY) then
-			notify(L("kingsTechTitle"), L("kingsTechKeyCopied"))
-		else
-			notify(L("kingsTechTitle"), L("kingsTechKeyFail"))
-		end
+		notify(L("kingsTechTitle"), copyToClipboard(KING_TECH_KEY) and L("kingsTechKeyCopied") or L("kingsTechKeyFail"))
 	end,
 })
-
-suppaTechBtn = TechHelp:Button({
-	Title = L("suppaTechTitle"),
-	Desc = L("suppaTechDesc"),
-	Callback = function()
-		executeSuppaTech()
-	end,
-})
-
-instantLethalCard = TechHelp:Paragraph({
-	Title = L("instantLethalTitle"),
-	Desc = L("instantLethalDesc"),
-	Image = "zap",
-})
-
+suppaTechBtn = TechHelp:Button({ Title = L("suppaTechTitle"), Desc = L("suppaTechDesc"), Callback = executeSuppaTech })
+instantLethalCard = TechHelp:Paragraph({ Title = L("instantLethalTitle"), Desc = L("instantLethalDesc"), Image = "zap" })
 instantLethalBtn = TechHelp:Button({
-	Title = L("instantLethalUseLabel"),
-	Desc = L("instantLethalDesc"),
+	Title = L("instantLethalUseLabel"), Desc = L("instantLethalDesc"),
 	Callback = function()
 		if instantLethalUsed then return end
 		instantLethalUsed = true
@@ -2570,218 +2398,63 @@ instantLethalBtn = TechHelp:Button({
 		executeInstantLethal()
 	end,
 })
+instantTwistedCard = TechHelp:Paragraph({ Title = L("instantTwistedTitle"), Desc = L("instantTwistedDesc"), Image = "orbit" })
+instantTwistedBtn = TechHelp:Button({ Title = L("instantTwistedUseLabel"), Desc = L("instantTwistedDesc"), Callback = executeInstantTwisted })
 
-instantTwistedCard = TechHelp:Paragraph({
-	Title = L("instantTwistedTitle"),
-	Desc = L("instantTwistedDesc"),
-	Image = "orbit",
-})
+local Moveset = Window:Tab({ Title = L("tabMoveset"), Icon = "shirt" })
+local secMoveset = Moveset:Section({ Title = L("secMoveset"), TextSize = 14 })
+ichoCard = Moveset:Paragraph({ Title = L("ichoTitle"), Desc = L("ichoDesc"), Image = "swords" })
+ichoTickBtn = Moveset:Button({ Title = L("ichoUseLabel"), Desc = L("ichoDesc"), Callback = executeIchoMoveset })
+gokuCard = Moveset:Paragraph({ Title = L("gokuTitle"), Desc = L("gokuDesc"), Image = "flame" })
+gokuTickBtn = Moveset:Button({ Title = L("gokuUseLabel"), Desc = L("gokuDesc"), Callback = executeGokuMoveset })
+nekoSukunaCard = Moveset:Paragraph({ Title = L("nekoSukunaTitle"), Desc = L("nekoSukunaDesc"), Image = "sparkles" })
+nekoSukunaTickBtn = Moveset:Button({ Title = L("nekoSukunaUseLabel"), Desc = L("nekoSukunaDesc"), Callback = executeNekoSukunaMoveset })
+sansCard = Moveset:Paragraph({ Title = L("sansTitle"), Desc = L("sansDesc"), Image = "bone" })
+sansTickBtn = Moveset:Button({ Title = L("sansUseLabel"), Desc = L("sansDesc"), Callback = executeSansMoveset })
 
-instantTwistedBtn = TechHelp:Button({
-	Title = L("instantTwistedUseLabel"),
-	Desc = L("instantTwistedDesc"),
-	Callback = function()
-		executeInstantTwisted()
-	end,
-})
-
-local Moveset = Window:Tab({
-	Title = L("tabMoveset"),
-	Icon = "shirt",
-})
-
-local secMoveset = Moveset:Section({
-	Title = L("secMoveset"),
-	TextSize = 14,
-})
-
-ichoCard = Moveset:Paragraph({
-	Title = L("ichoTitle"),
-	Desc = L("ichoDesc"),
-	Image = "swords",
-})
-
-ichoTickBtn = Moveset:Button({
-	Title = L("ichoUseLabel"),
-	Desc = L("ichoDesc"),
-	Callback = function()
-		executeIchoMoveset()
-	end,
-})
-
-gokuCard = Moveset:Paragraph({
-	Title = L("gokuTitle"),
-	Desc = L("gokuDesc"),
-	Image = "flame",
-})
-
-gokuTickBtn = Moveset:Button({
-	Title = L("gokuUseLabel"),
-	Desc = L("gokuDesc"),
-	Callback = function()
-		executeGokuMoveset()
-	end,
-})
-
-nekoSukunaCard = Moveset:Paragraph({
-	Title = L("nekoSukunaTitle"),
-	Desc = L("nekoSukunaDesc"),
-	Image = "sparkles",
-})
-
-nekoSukunaTickBtn = Moveset:Button({
-	Title = L("nekoSukunaUseLabel"),
-	Desc = L("nekoSukunaDesc"),
-	Callback = function()
-		executeNekoSukunaMoveset()
-	end,
-})
-
-sansCard = Moveset:Paragraph({
-	Title = L("sansTitle"),
-	Desc = L("sansDesc"),
-	Image = "bone",
-})
-
-sansTickBtn = Moveset:Button({
-	Title = L("sansUseLabel"),
-	Desc = L("sansDesc"),
-	Callback = function()
-		executeSansMoveset()
-	end,
-})
-
-local Utility = Window:Tab({
-	Title = L("tabUtility"),
-	Icon = "layers",
-})
-
-local secUtility = Utility:Section({
-	Title = L("secUtility"),
-	TextSize = 14,
-})
+local Utility = Window:Tab({ Title = L("tabUtility"), Icon = "layers" })
+local secUtility = Utility:Section({ Title = L("secUtility"), TextSize = 14 })
 
 local function setAntiVoidState(on)
 	combatConfig.antiVoid = (on == true)
 	setFallenLockState(combatConfig.antiVoid)
 	refreshAllFloatingButtons()
 end
-
-antiVoidToggle = Utility:Toggle({
-	Title = L("antiVoidToggle"),
-	Desc = L("antiVoidDesc"),
-	Value = combatConfig.antiVoid,
-	Callback = function(v)
-		if isSyncingUI then return end
-		setAntiVoidState(v == true)
-	end,
-})
+antiVoidToggle = Utility:Toggle({ Title = L("antiVoidToggle"), Desc = L("antiVoidDesc"), Value = combatConfig.antiVoid, Callback = function(v) if not isSyncingUI then setAntiVoidState(v == true) end end })
 local antiVoidFloatMeta = addFloatingToggleForFeature(Utility, "antiVoid", "antiVoidToggle", function() return combatConfig.antiVoid end, setAntiVoidState, function() return antiVoidToggle end)
 
-hideVoidToggle = Utility:Toggle({
-	Title = L("hideVoidToggle"),
-	Desc = L("hideVoidDesc"),
-	Value = combatConfig.hideVoid,
-	Callback = function(v)
-		if isSyncingUI then return end
-		setHideVoidState(v == true)
-	end,
-})
+hideVoidToggle = Utility:Toggle({ Title = L("hideVoidToggle"), Desc = L("hideVoidDesc"), Value = combatConfig.hideVoid, Callback = function(v) if not isSyncingUI then setHideVoidState(v == true) end end })
 local hideVoidFloatMeta = addFloatingToggleForFeature(Utility, "hideVoid", "hideVoidToggle", function() return combatConfig.hideVoid end, setHideVoidState, function() return hideVoidToggle end)
 
 local function setInvisibleState(on)
 	invisWanted = (on == true)
-	if invisWanted then
-		enableInvisible()
-	else
-		disableInvisible()
-	end
+	if invisWanted then enableInvisible() else disableInvisible() end
 	refreshAllFloatingButtons()
 end
-
-invisibleToggle = Utility:Toggle({
-	Title = L("invisibleToggle"),
-	Desc = L("invisibleDesc"),
-	Value = invisWanted,
-	Callback = function(v)
-		if isSyncingUI then return end
-		setInvisibleState(v == true)
-	end,
-})
+invisibleToggle = Utility:Toggle({ Title = L("invisibleToggle"), Desc = L("invisibleDesc"), Value = invisWanted, Callback = function(v) if not isSyncingUI then setInvisibleState(v == true) end end })
 local invisibleFloatMeta = addFloatingToggleForFeature(Utility, "invisible", "invisibleToggle", function() return invisWanted end, setInvisibleState, function() return invisibleToggle end)
 
-walkspeedToggle = Utility:Toggle({
-	Title = L("walkspeedToggle"),
-	Desc = L("walkspeedDesc"),
-	Value = walkspeedConfig.enabled,
-	Callback = function(v)
-		if isSyncingUI then return end
-		setWalkspeedEnabled(v == true)
-	end,
-})
+walkspeedToggle = Utility:Toggle({ Title = L("walkspeedToggle"), Desc = L("walkspeedDesc"), Value = walkspeedConfig.enabled, Callback = function(v) if not isSyncingUI then setWalkspeedEnabled(v == true) end end })
 local walkspeedFloatMeta = addFloatingToggleForFeature(Utility, "walkspeed", "walkspeedToggle", function() return walkspeedConfig.enabled end, setWalkspeedEnabled, function() return walkspeedToggle end)
+walkspeedSlider = Utility:Slider({ Title = L("walkspeedSlider"), Desc = L("walkspeedSliderDesc"), Step = 1, Value = { Min = 0, Max = 300, Default = walkspeedConfig.speed }, Callback = function(val) walkspeedConfig.speed = math.clamp(tonumber(val) or 16, 0, 300); if walkspeedConfig.enabled then applyWalkspeedNow() end end })
 
-walkspeedSlider = Utility:Slider({
-	Title = L("walkspeedSlider"),
-	Desc = L("walkspeedSliderDesc"),
-	Step = 1,
-	Value = { Min = 0, Max = 300, Default = walkspeedConfig.speed },
-	Callback = function(val)
-		walkspeedConfig.speed = math.clamp(tonumber(val) or 16, 0, 300)
-		if walkspeedConfig.enabled then
-			applyWalkspeedNow()
-		end
-	end,
-})
-
-fixLagToggle = Utility:Toggle({
-	Title = L("fixLagToggle"),
-	Desc = L("fixLagDesc"),
-	Value = fixLagConfig.enabled,
-	Callback = function(v)
-		if isSyncingUI then return end
-		setFixLagState(v == true)
-	end,
-})
+fixLagToggle = Utility:Toggle({ Title = L("fixLagToggle"), Desc = L("fixLagDesc"), Value = fixLagConfig.enabled, Callback = function(v) if not isSyncingUI then setFixLagState(v == true) end end })
 local fixLagFloatMeta = addFloatingToggleForFeature(Utility, "fixLag", "fixLagToggle", function() return fixLagConfig.enabled end, setFixLagState, function() return fixLagToggle end)
 
-local Misc = Window:Tab({
-	Title = L("tabMisc"),
-	Icon = "layout-grid",
-})
+local Misc = Window:Tab({ Title = L("tabMisc"), Icon = "layout-grid" })
+local secMisc = Misc:Section({ Title = L("secMisc"), TextSize = 14 })
+local miscPara = Misc:Paragraph({ Title = L("miscTitle"), Desc = L("miscPlaceholder"), Image = "layout-grid" })
 
-local secMisc = Misc:Section({
-	Title = L("secMisc"),
-	TextSize = 14,
-})
-
-local miscPara = Misc:Paragraph({
-	Title = L("miscTitle"),
-	Desc = L("miscPlaceholder"),
-	Image = "layout-grid",
-})
-
-local Settings = Window:Tab({
-	Title = L("tabSettings"),
-	Icon = "settings",
-})
-
-local secConfig = Settings:Section({
-	Title = L("secConfig"),
-	TextSize = 14,
-})
+local Settings = Window:Tab({ Title = L("tabSettings"), Icon = "settings" })
+local secConfig = Settings:Section({ Title = L("secConfig"), TextSize = 14 })
 
 local function applyMenuScale(percent)
 	local clamped = math.clamp(tonumber(percent) or 100, 80, 110)
 	uiSettings.scalePercent = clamped
 	local factor = clamped / 100
 	pcall(function()
-		if Window.SetSize then
-			Window:SetSize(UDim2.fromOffset(math.floor(BASE_WIDTH * factor), math.floor(BASE_HEIGHT * factor)))
-		end
-		if Window.SetSideBarWidth then
-			Window:SetSideBarWidth(math.floor(BASE_SIDEBAR * factor))
-		end
+		if Window.SetSize then Window:SetSize(UDim2.fromOffset(math.floor(BASE_WIDTH * factor), math.floor(BASE_HEIGHT * factor))) end
+		if Window.SetSideBarWidth then Window:SetSideBarWidth(math.floor(BASE_SIDEBAR * factor)) end
 	end)
 end
 
@@ -2789,11 +2462,7 @@ local function applyMenuTheme(themeKey)
 	local spec = THEMES[themeKey] or THEMES.purple
 	uiSettings.theme = themeKey
 	pcall(function()
-		if WindUI.SetTheme then
-			WindUI:SetTheme(spec.Name)
-		elseif Window.SetTheme then
-			Window:SetTheme(spec.Name)
-		end
+		if WindUI.SetTheme then WindUI:SetTheme(spec.Name) elseif Window.SetTheme then Window:SetTheme(spec.Name) end
 	end)
 	refreshAllFloatingButtons()
 end
@@ -2813,19 +2482,13 @@ local function labelToThemeCode(lbl)
 end
 
 local allFloatMetas = {
-	attackFloatMeta,
-	wallComboFloatMeta,
-	antiVoidFloatMeta,
-	hideVoidFloatMeta,
-	invisibleFloatMeta,
-	walkspeedFloatMeta,
-	fixLagFloatMeta,
+	attackFloatMeta, wallComboFloatMeta, antiVoidFloatMeta,
+	hideVoidFloatMeta, invisibleFloatMeta, walkspeedFloatMeta, fixLagFloatMeta,
 }
 
 local function applyLanguage(langCode)
 	uiSettings.language = (langCode == "en") and "en" or "vi"
 	isSyncingUI = true
-
 	pcall(function()
 		if Window.SetTitle then Window:SetTitle(L("windowTitle")) end
 		if Window.SetAuthor then Window:SetAuthor(L("windowAuthor")) end
@@ -2836,126 +2499,23 @@ local function applyLanguage(langCode)
 		if Utility and Utility.SetTitle then Utility:SetTitle(L("tabUtility")) end
 		if Misc and Misc.SetTitle then Misc:SetTitle(L("tabMisc")) end
 		if Settings and Settings.SetTitle then Settings:SetTitle(L("tabSettings")) end
-
-		if secProfile and secProfile.SetTitle then secProfile:SetTitle(L("secProfile")) end
-		if avatarCard and avatarCard.Set then
-			avatarCard:Set({
-				Title = LocalPlayer.DisplayName .. " (@" .. LocalPlayer.Name .. ")",
-				Desc = formatProfileDesc(),
-			})
-		end
-		if secStatusEnv and secStatusEnv.SetTitle then secStatusEnv:SetTitle(L("secStatusEnv")) end
+		if avatarCard and avatarCard.Set then avatarCard:Set({ Title = LocalPlayer.DisplayName .. " (@" .. LocalPlayer.Name .. ")", Desc = formatProfileDesc() }) end
 		refreshStatusAndLighting()
-		if versionParagraph and versionParagraph.Set then
-			versionParagraph:Set({ Title = L("versionTitle"), Desc = L("versionDesc") })
-		end
-
-		if secCombat and secCombat.SetTitle then secCombat:SetTitle(L("secCombat")) end
-		if attackToggle and attackToggle.SetTitle then attackToggle:SetTitle(L("attackToggle")) end
-		if attackToggle and attackToggle.SetDesc then attackToggle:SetDesc(L("attackDesc")) end
-		if wallComboToggle and wallComboToggle.SetTitle then wallComboToggle:SetTitle(L("wallComboToggle")) end
-		if wallComboToggle and wallComboToggle.SetDesc then wallComboToggle:SetDesc(L("wallComboDesc")) end
-
-		if targetModeDropdown and targetModeDropdown.SetTitle then targetModeDropdown:SetTitle(L("targetModeDropdown")) end
-		if targetModeDropdown and targetModeDropdown.SetDesc then targetModeDropdown:SetDesc(L("targetModeDesc")) end
-		if targetModeDropdown and targetModeDropdown.Refresh then
-			targetModeDropdown:Refresh({ L("tmRandom"), L("tmNearest"), L("tmLock") })
-			targetModeDropdown:Select(targetModeCodeToLabel[combatConfig.targetMode]())
-		end
-
-		if lockListDropdown and lockListDropdown.SetTitle then lockListDropdown:SetTitle(L("lockListDropdown")) end
-		if lockListDropdown and lockListDropdown.SetDesc then lockListDropdown:SetDesc(L("lockListDesc")) end
-		if lockListDropdown and lockListDropdown.Refresh then
-			lockListDropdown:Refresh(getPlayerLockChoices())
-			lockListDropdown:Select(getSelectedPlayerLabels())
-		end
-
-		if attachModeDropdown and attachModeDropdown.SetTitle then attachModeDropdown:SetTitle(L("attachModeDropdown")) end
-		if attachModeDropdown and attachModeDropdown.SetDesc then attachModeDropdown:SetDesc(L("attachModeDesc")) end
-		if attachModeDropdown and attachModeDropdown.Refresh then
-			attachModeDropdown:Refresh({ L("amBehind"), L("amOrbit"), L("amDown") })
-			attachModeDropdown:Select(attachModeCodeToLabel[combatConfig.mode]())
-		end
-
-		if distanceSlider and distanceSlider.SetTitle then distanceSlider:SetTitle(L("distanceSlider")) end
-		if distanceSlider and distanceSlider.SetDesc then distanceSlider:SetDesc(L("distanceDesc")) end
-		if heightSlider and heightSlider.SetTitle then heightSlider:SetTitle(L("heightSlider")) end
-		if heightSlider and heightSlider.SetDesc then heightSlider:SetDesc(L("heightDesc")) end
-		if orbitSpeedSlider and orbitSpeedSlider.SetTitle then orbitSpeedSlider:SetTitle(L("orbitSpeedSlider")) end
-		if orbitSpeedSlider and orbitSpeedSlider.SetDesc then orbitSpeedSlider:SetDesc(L("orbitSpeedDesc")) end
-
-		if secTechHelp and secTechHelp.SetTitle then secTechHelp:SetTitle(L("secTechHelp")) end
-		if kingsTechBtn and kingsTechBtn.SetTitle then kingsTechBtn:SetTitle(L("kingsTechTitle")) end
-		if kingsTechBtn and kingsTechBtn.SetDesc then kingsTechBtn:SetDesc(L("kingsTechDesc")) end
-		if kingsTechKeyBtn and kingsTechKeyBtn.SetTitle then kingsTechKeyBtn:SetTitle(L("kingsTechKeyTitle")) end
-		if kingsTechKeyBtn and kingsTechKeyBtn.SetDesc then kingsTechKeyBtn:SetDesc(L("kingsTechKeyDesc")) end
-		if suppaTechBtn and suppaTechBtn.SetTitle then suppaTechBtn:SetTitle(L("suppaTechTitle")) end
-		if suppaTechBtn and suppaTechBtn.SetDesc then suppaTechBtn:SetDesc(L("suppaTechDesc")) end
-		refreshInstantLethalUI()
-		refreshInstantTwistedUI()
-		if secMoveset and secMoveset.SetTitle then secMoveset:SetTitle(L("secMoveset")) end
-		refreshIchoUI()
-		refreshGokuUI()
-		refreshNekoSukunaUI()
-		refreshSansUI()
-		if secMisc and secMisc.SetTitle then secMisc:SetTitle(L("secMisc")) end
+		if targetModeDropdown and targetModeDropdown.Refresh then targetModeDropdown:Refresh({ L("tmRandom"), L("tmNearest"), L("tmLock") }); targetModeDropdown:Select(targetModeCodeToLabel[combatConfig.targetMode]()) end
+		if lockListDropdown and lockListDropdown.Refresh then lockListDropdown:Refresh(getPlayerLockChoices()); lockListDropdown:Select(getSelectedPlayerLabels()) end
+		if attachModeDropdown and attachModeDropdown.Refresh then attachModeDropdown:Refresh({ L("amBehind"), L("amOrbit"), L("amDown") }); attachModeDropdown:Select(attachModeCodeToLabel[combatConfig.mode]()) end
+		refreshInstantLethalUI(); refreshInstantTwistedUI(); refreshIchoUI(); refreshGokuUI(); refreshNekoSukunaUI(); refreshSansUI()
 		if miscPara and miscPara.Set then miscPara:Set({ Title = L("miscTitle"), Desc = L("miscPlaceholder") }) end
-
-		if secUtility and secUtility.SetTitle then secUtility:SetTitle(L("secUtility")) end
-		if antiVoidToggle and antiVoidToggle.SetTitle then antiVoidToggle:SetTitle(L("antiVoidToggle")) end
-		if antiVoidToggle and antiVoidToggle.SetDesc then antiVoidToggle:SetDesc(L("antiVoidDesc")) end
-		if hideVoidToggle and hideVoidToggle.SetTitle then hideVoidToggle:SetTitle(L("hideVoidToggle")) end
-		if hideVoidToggle and hideVoidToggle.SetDesc then hideVoidToggle:SetDesc(L("hideVoidDesc")) end
-		if invisibleToggle and invisibleToggle.SetTitle then invisibleToggle:SetTitle(L("invisibleToggle")) end
-		if invisibleToggle and invisibleToggle.SetDesc then invisibleToggle:SetDesc(L("invisibleDesc")) end
-		if walkspeedToggle and walkspeedToggle.SetTitle then walkspeedToggle:SetTitle(L("walkspeedToggle")) end
-		if walkspeedToggle and walkspeedToggle.SetDesc then walkspeedToggle:SetDesc(L("walkspeedDesc")) end
-		if walkspeedSlider and walkspeedSlider.SetTitle then walkspeedSlider:SetTitle(L("walkspeedSlider")) end
-		if walkspeedSlider and walkspeedSlider.SetDesc then walkspeedSlider:SetDesc(L("walkspeedSliderDesc")) end
-		if fixLagToggle and fixLagToggle.SetTitle then fixLagToggle:SetTitle(L("fixLagToggle")) end
-		if fixLagToggle and fixLagToggle.SetDesc then fixLagToggle:SetDesc(L("fixLagDesc")) end
-
 		for _, meta in ipairs(allFloatMetas) do
 			if meta and meta.floatToggle then
 				local featTitle = L(meta.nameKey)
-				if meta.floatToggle.SetTitle then
-					meta.floatToggle:SetTitle(string.format(L("floatTogglePrefix"), featTitle))
-				end
-				if meta.floatToggle.SetDesc then
-					meta.floatToggle:SetDesc(string.format(L("floatToggleDesc"), featTitle))
-				end
+				if meta.floatToggle.SetTitle then meta.floatToggle:SetTitle(string.format(L("floatTogglePrefix"), featTitle)) end
+				if meta.floatToggle.SetDesc then meta.floatToggle:SetDesc(string.format(L("floatToggleDesc"), featTitle)) end
 			end
 		end
-
-		if secConfig and secConfig.SetTitle then secConfig:SetTitle(L("secConfig")) end
-		if autoLoadToggle and autoLoadToggle.SetTitle then autoLoadToggle:SetTitle(L("autoLoadToggle")) end
-		if autoLoadToggle and autoLoadToggle.SetDesc then autoLoadToggle:SetDesc(L("autoLoadDesc")) end
-		if saveConfigBtn and saveConfigBtn.SetTitle then saveConfigBtn:SetTitle(L("saveConfigBtn")) end
-		if saveConfigBtn and saveConfigBtn.SetDesc then saveConfigBtn:SetDesc(L("saveConfigDesc")) end
-		if loadConfigBtn and loadConfigBtn.SetTitle then loadConfigBtn:SetTitle(L("loadConfigBtn")) end
-		if loadConfigBtn and loadConfigBtn.SetDesc then loadConfigBtn:SetDesc(L("loadConfigDesc")) end
-		if resetConfigBtn and resetConfigBtn.SetTitle then resetConfigBtn:SetTitle(L("resetConfigBtn")) end
-		if resetConfigBtn and resetConfigBtn.SetDesc then resetConfigBtn:SetDesc(L("resetConfigDesc")) end
-
-		if secAppearance and secAppearance.SetTitle then secAppearance:SetTitle(L("secAppearance")) end
-		if themeDropdown and themeDropdown.SetTitle then themeDropdown:SetTitle(L("themeDropdown")) end
-		if themeDropdown and themeDropdown.SetDesc then themeDropdown:SetDesc(L("themeDesc")) end
-		if themeDropdown and themeDropdown.Refresh then
-			themeDropdown:Refresh({ L("themePurple"), L("themeEmerald"), L("themeCrimson"), L("themeOcean") })
-			themeDropdown:Select((themeCodeToLabel[uiSettings.theme] or themeCodeToLabel.purple)())
-		end
-		if scaleSlider and scaleSlider.SetTitle then scaleSlider:SetTitle(L("scaleSlider")) end
-		if scaleSlider and scaleSlider.SetDesc then scaleSlider:SetDesc(L("scaleDesc")) end
-
-		if secLanguage and secLanguage.SetTitle then secLanguage:SetTitle(L("secLanguage")) end
-		if languageDropdown and languageDropdown.SetTitle then languageDropdown:SetTitle(L("languageDropdown")) end
-		if languageDropdown and languageDropdown.SetDesc then languageDropdown:SetDesc(L("languageDesc")) end
-		if languageDropdown and languageDropdown.Refresh then
-			languageDropdown:Refresh({ L("langVi"), L("langEn") })
-			languageDropdown:Select(uiSettings.language == "en" and L("langEn") or L("langVi"))
-		end
+		if themeDropdown and themeDropdown.Refresh then themeDropdown:Refresh({ L("themePurple"), L("themeEmerald"), L("themeCrimson"), L("themeOcean") }); themeDropdown:Select((themeCodeToLabel[uiSettings.theme] or themeCodeToLabel.purple)()) end
+		if languageDropdown and languageDropdown.Refresh then languageDropdown:Refresh({ L("langVi"), L("langEn") }); languageDropdown:Select(uiSettings.language == "en" and L("langEn") or L("langVi")) end
 	end)
-
 	refreshAllFloatingButtons()
 	isSyncingUI = false
 end
@@ -2965,22 +2525,12 @@ local function applyDecodedConfig(data, silent, resetPosIfMissing)
 		if not silent then notify(L("windowTitle"), L("notifyNoConfig")) end
 		return false
 	end
-
 	if type(data.ui) == "table" then
-		if type(data.ui.autoLoadConfig) == "boolean" then
-			uiSettings.autoLoadConfig = data.ui.autoLoadConfig
-		end
-		if type(data.ui.scalePercent) == "number" then
-			uiSettings.scalePercent = math.clamp(data.ui.scalePercent, 80, 110)
-		end
-		if type(data.ui.theme) == "string" and THEMES[data.ui.theme] then
-			uiSettings.theme = data.ui.theme
-		end
-		if type(data.ui.language) == "string" and LOCALE[data.ui.language] then
-			uiSettings.language = data.ui.language
-		end
+		if type(data.ui.autoLoadConfig) == "boolean" then uiSettings.autoLoadConfig = data.ui.autoLoadConfig end
+		if type(data.ui.scalePercent) == "number" then uiSettings.scalePercent = math.clamp(data.ui.scalePercent, 80, 110) end
+		if type(data.ui.theme) == "string" and THEMES[data.ui.theme] then uiSettings.theme = data.ui.theme end
+		if type(data.ui.language) == "string" and LOCALE[data.ui.language] then uiSettings.language = data.ui.language end
 	end
-
 	if type(data.combat) == "table" then
 		if type(data.combat.mode) == "string" then combatConfig.mode = data.combat.mode end
 		if type(data.combat.targetMode) == "string" then combatConfig.targetMode = data.combat.targetMode end
@@ -2992,36 +2542,19 @@ local function applyDecodedConfig(data, silent, resetPosIfMissing)
 		if type(data.combat.antiVoid) == "boolean" then combatConfig.antiVoid = data.combat.antiVoid end
 		if type(data.combat.hideVoid) == "boolean" then combatConfig.hideVoid = data.combat.hideVoid end
 		if type(data.combat.enabled) == "boolean" then combatConfig.enabled = data.combat.enabled end
-		if type(data.combat.selectedUserIds) == "table" then
-			combatConfig.selectedUserIds = data.combat.selectedUserIds
-			syncLockedPlayersFromIds()
-		end
+		if type(data.combat.selectedUserIds) == "table" then combatConfig.selectedUserIds = data.combat.selectedUserIds; syncLockedPlayersFromIds() end
 	end
-
 	if type(data.walkspeed) == "table" then
-		if type(data.walkspeed.speed) == "number" then
-			walkspeedConfig.speed = math.clamp(data.walkspeed.speed, 0, 300)
-		end
-		if type(data.walkspeed.enabled) == "boolean" then
-			walkspeedConfig.enabled = data.walkspeed.enabled
-		end
+		if type(data.walkspeed.speed) == "number" then walkspeedConfig.speed = math.clamp(data.walkspeed.speed, 0, 300) end
+		if type(data.walkspeed.enabled) == "boolean" then walkspeedConfig.enabled = data.walkspeed.enabled end
 	end
-
-	if type(data.fixLag) == "table" and type(data.fixLag.enabled) == "boolean" then
-		fixLagConfig.enabled = data.fixLag.enabled
-	end
-
-	if type(data.invisibleWanted) == "boolean" then
-		invisWanted = data.invisibleWanted
-	end
+	if type(data.fixLag) == "table" and type(data.fixLag.enabled) == "boolean" then fixLagConfig.enabled = data.fixLag.enabled end
+	if type(data.invisibleWanted) == "boolean" then invisWanted = data.invisibleWanted end
 
 	local visibleSet = {}
 	if type(data.visibleFloats) == "table" then
-		for _, k in ipairs(data.visibleFloats) do
-			visibleSet[tostring(k)] = true
-		end
+		for _, k in ipairs(data.visibleFloats) do visibleSet[tostring(k)] = true end
 	end
-
 	local savedPositions = type(data.floatPositions) == "table" and data.floatPositions or {}
 
 	applyLanguage(uiSettings.language)
@@ -3034,7 +2567,6 @@ local function applyDecodedConfig(data, silent, resetPosIfMissing)
 		if scaleSlider and scaleSlider.Set then scaleSlider:Set(uiSettings.scalePercent) end
 		if themeDropdown and themeDropdown.Select then themeDropdown:Select((themeCodeToLabel[uiSettings.theme] or themeCodeToLabel.purple)()) end
 		if languageDropdown and languageDropdown.Select then languageDropdown:Select(uiSettings.language == "en" and L("langEn") or L("langVi")) end
-
 		if attackToggle and attackToggle.Set then attackToggle:Set(combatConfig.enabled) end
 		if wallComboToggle and wallComboToggle.Set then wallComboToggle:Set(combatConfig.wallComboAnywhere) end
 		if distanceSlider and distanceSlider.Set then distanceSlider:Set(combatConfig.distance) end
@@ -3042,18 +2574,13 @@ local function applyDecodedConfig(data, silent, resetPosIfMissing)
 		if orbitSpeedSlider and orbitSpeedSlider.Set then orbitSpeedSlider:Set(combatConfig.orbitSpeed) end
 		if targetModeDropdown and targetModeDropdown.Select then targetModeDropdown:Select(targetModeCodeToLabel[combatConfig.targetMode]()) end
 		if attachModeDropdown and attachModeDropdown.Select then attachModeDropdown:Select(attachModeCodeToLabel[combatConfig.mode]()) end
-		if lockListDropdown and lockListDropdown.Refresh then
-			lockListDropdown:Refresh(getPlayerLockChoices())
-			lockListDropdown:Select(getSelectedPlayerLabels())
-		end
-
+		if lockListDropdown and lockListDropdown.Refresh then lockListDropdown:Refresh(getPlayerLockChoices()); lockListDropdown:Select(getSelectedPlayerLabels()) end
 		if antiVoidToggle and antiVoidToggle.Set then antiVoidToggle:Set(combatConfig.antiVoid) end
 		if hideVoidToggle and hideVoidToggle.Set then hideVoidToggle:Set(combatConfig.hideVoid) end
 		if invisibleToggle and invisibleToggle.Set then invisibleToggle:Set(invisWanted) end
 		if walkspeedToggle and walkspeedToggle.Set then walkspeedToggle:Set(walkspeedConfig.enabled) end
 		if walkspeedSlider and walkspeedSlider.Set then walkspeedSlider:Set(walkspeedConfig.speed) end
 		if fixLagToggle and fixLagToggle.Set then fixLagToggle:Set(fixLagConfig.enabled) end
-
 		for key, ctrl in pairs(floatToggleControllers) do
 			local posInfo = savedPositions[key]
 			if type(posInfo) == "table" and type(posInfo.x) == "number" and type(posInfo.y) == "number" then
@@ -3061,12 +2588,9 @@ local function applyDecodedConfig(data, silent, resetPosIfMissing)
 			elseif resetPosIfMissing then
 				ctrl.resetPosition()
 			end
-
 			local shouldShow = visibleSet[key] == true
 			ctrl.setVisible(shouldShow)
-			if ctrl.floatToggle and ctrl.floatToggle.Set then
-				ctrl.floatToggle:Set(shouldShow)
-			end
+			if ctrl.floatToggle and ctrl.floatToggle.Set then ctrl.floatToggle:Set(shouldShow) end
 		end
 	end)
 	isSyncingUI = false
@@ -3076,135 +2600,41 @@ local function applyDecodedConfig(data, silent, resetPosIfMissing)
 	setFixLagState(fixLagConfig.enabled)
 	if invisWanted then enableInvisible() else disableInvisible() end
 	if walkspeedConfig.enabled then applyWalkspeedNow() else restoreOriginalWalkspeed() end
-	if combatConfig.enabled then
-		currentTargetPlayer = nil
-		acquireNewTarget(true)
-	else
-		currentTargetPlayer = nil
-		detach()
-	end
+	if combatConfig.enabled then currentTargetPlayer = nil; acquireNewTarget(true) else currentTargetPlayer = nil; detach() end
 	refreshAllFloatingButtons()
-
-	if not silent then
-		notify(L("windowTitle"), L("notifyLoaded"))
-	end
+	if not silent then notify(L("windowTitle"), L("notifyLoaded")) end
 	return true
 end
 
-autoLoadToggle = Settings:Toggle({
-	Title = L("autoLoadToggle"),
-	Desc = L("autoLoadDesc"),
-	Value = uiSettings.autoLoadConfig,
-	Callback = function(v)
-		uiSettings.autoLoadConfig = (v == true)
-		writeSavedConfig(buildConfigPayload())
-	end,
-})
-
-saveConfigBtn = Settings:Button({
-	Title = L("saveConfigBtn"),
-	Desc = L("saveConfigDesc"),
-	Callback = function()
-		writeSavedConfig(buildConfigPayload())
-		notify(L("windowTitle"), L("notifySaved"))
-	end,
-})
-
-loadConfigBtn = Settings:Button({
-	Title = L("loadConfigBtn"),
-	Desc = L("loadConfigDesc"),
-	Callback = function()
-		local saved = readSavedConfig()
-		applyDecodedConfig(saved, false, false)
-	end,
-})
-
+autoLoadToggle = Settings:Toggle({ Title = L("autoLoadToggle"), Desc = L("autoLoadDesc"), Value = uiSettings.autoLoadConfig, Callback = function(v) uiSettings.autoLoadConfig = (v == true); writeSavedConfig(buildConfigPayload()) end })
+saveConfigBtn = Settings:Button({ Title = L("saveConfigBtn"), Desc = L("saveConfigDesc"), Callback = function() writeSavedConfig(buildConfigPayload()); notify(L("windowTitle"), L("notifySaved")) end })
+loadConfigBtn = Settings:Button({ Title = L("loadConfigBtn"), Desc = L("loadConfigDesc"), Callback = function() applyDecodedConfig(readSavedConfig(), false, false) end })
 resetConfigBtn = Settings:Button({
-	Title = L("resetConfigBtn"),
-	Desc = L("resetConfigDesc"),
+	Title = L("resetConfigBtn"), Desc = L("resetConfigDesc"),
 	Callback = function()
-		combatConfig.enabled = false
-		combatConfig.hideVoid = false
-		combatConfig.autoNextTarget = true
-		combatConfig.wallComboAnywhere = false
-		combatConfig.distance = 5
-		combatConfig.height = 1.5
-		combatConfig.antiVoid = true
-		combatConfig.mode = "behind"
-		combatConfig.targetMode = "random"
-		table.clear(combatConfig.selected)
-		table.clear(combatConfig.selectedUserIds)
-		combatConfig.orbitSpeed = 5
-
-		walkspeedConfig.enabled = false
-		walkspeedConfig.speed = 16
-		fixLagConfig.enabled = false
-		invisWanted = false
-
-		uiSettings.theme = "purple"
-		uiSettings.scalePercent = 100
-		uiSettings.language = "vi"
-
-		applyDecodedConfig({
-			combat = combatConfig,
-			walkspeed = walkspeedConfig,
-			fixLag = fixLagConfig,
-			invisibleWanted = false,
-			visibleFloats = {},
-			floatPositions = {},
-			ui = uiSettings,
-		}, true, true)
+		combatConfig.enabled = false; combatConfig.hideVoid = false; combatConfig.autoNextTarget = true; combatConfig.wallComboAnywhere = false
+		combatConfig.distance = 5; combatConfig.height = 1.5; combatConfig.antiVoid = true; combatConfig.mode = "behind"; combatConfig.targetMode = "random"
+		table.clear(combatConfig.selected); table.clear(combatConfig.selectedUserIds); combatConfig.orbitSpeed = 5
+		walkspeedConfig.enabled = false; walkspeedConfig.speed = 16; fixLagConfig.enabled = false; invisWanted = false
+		uiSettings.theme = "purple"; uiSettings.scalePercent = 100; uiSettings.language = "vi"
+		applyDecodedConfig({ combat = combatConfig, walkspeed = walkspeedConfig, fixLag = fixLagConfig, invisibleWanted = false, visibleFloats = {}, floatPositions = {}, ui = uiSettings }, true, true)
 		writeSavedConfig(buildConfigPayload())
 		notify(L("windowTitle"), L("notifyReset"))
 	end,
 })
 
 Settings:Divider()
-
-secAppearance = Settings:Section({
-	Title = L("secAppearance"),
-	TextSize = 14,
-})
-
-themeDropdown = Settings:Dropdown({
-	Title = L("themeDropdown"),
-	Desc = L("themeDesc"),
-	Values = { L("themePurple"), L("themeEmerald"), L("themeCrimson"), L("themeOcean") },
-	Value = themeCodeToLabel[uiSettings.theme](),
-	Callback = function(selectedVal)
-		if isSyncingUI then return end
-		local chosen = type(selectedVal) == "table" and selectedVal[1] or selectedVal
-		applyMenuTheme(labelToThemeCode(chosen))
-	end,
-})
-
-scaleSlider = Settings:Slider({
-	Title = L("scaleSlider"),
-	Desc = L("scaleDesc"),
-	Step = 5,
-	Value = { Min = 80, Max = 110, Default = uiSettings.scalePercent },
-	Callback = function(val)
-		if isSyncingUI then return end
-		applyMenuScale(val)
-	end,
-})
+secAppearance = Settings:Section({ Title = L("secAppearance"), TextSize = 14 })
+themeDropdown = Settings:Dropdown({ Title = L("themeDropdown"), Desc = L("themeDesc"), Values = { L("themePurple"), L("themeEmerald"), L("themeCrimson"), L("themeOcean") }, Value = themeCodeToLabel[uiSettings.theme](), Callback = function(v) if not isSyncingUI then applyMenuTheme(labelToThemeCode(type(v) == "table" and v[1] or v)) end end })
+scaleSlider = Settings:Slider({ Title = L("scaleSlider"), Desc = L("scaleDesc"), Step = 5, Value = { Min = 80, Max = 110, Default = uiSettings.scalePercent }, Callback = function(v) if not isSyncingUI then applyMenuScale(v) end end })
 
 Settings:Divider()
-
-secLanguage = Settings:Section({
-	Title = L("secLanguage"),
-	TextSize = 14,
-})
-
+secLanguage = Settings:Section({ Title = L("secLanguage"), TextSize = 14 })
 languageDropdown = Settings:Dropdown({
-	Title = L("languageDropdown"),
-	Desc = L("languageDesc"),
-	Values = { L("langVi"), L("langEn") },
-	Value = L("langVi"),
-	Callback = function(selectedVal)
+	Title = L("languageDropdown"), Desc = L("languageDesc"), Values = { L("langVi"), L("langEn") }, Value = L("langVi"),
+	Callback = function(v)
 		if isSyncingUI then return end
-		local chosen = type(selectedVal) == "table" and selectedVal[1] or selectedVal
-		local nextLang = (chosen == LOCALE.en.langEn) and "en" or "vi"
+		local nextLang = ((type(v) == "table" and v[1] or v) == LOCALE.en.langEn) and "en" or "vi"
 		applyLanguage(nextLang)
 		notify(L("windowTitle"), nextLang == "en" and L("notifyLangEn") or L("notifyLangVi"))
 	end,
@@ -3214,27 +2644,15 @@ local function refreshPlayerDropdowns()
 	syncLockedPlayersFromIds()
 	if lockListDropdown and lockListDropdown.Refresh then
 		isSyncingUI = true
-		pcall(function()
-			lockListDropdown:Refresh(getPlayerLockChoices())
-			lockListDropdown:Select(getSelectedPlayerLabels())
-		end)
+		pcall(function() lockListDropdown:Refresh(getPlayerLockChoices()); lockListDropdown:Select(getSelectedPlayerLabels()) end)
 		isSyncingUI = false
 	end
 end
 
-Players.PlayerAdded:Connect(function()
-	task.wait(0.1)
-	refreshPlayerDropdowns()
-end)
-
+Players.PlayerAdded:Connect(function() task.wait(0.1); refreshPlayerDropdowns() end)
 Players.PlayerRemoving:Connect(function(plr)
 	combatConfig.selected[plr] = nil
-	if plr == currentTargetPlayer then
-		currentTargetPlayer = nil
-		if combatConfig.enabled and combatConfig.autoNextTarget then
-			acquireNewTarget(true)
-		end
-	end
+	if plr == currentTargetPlayer then currentTargetPlayer = nil; if combatConfig.enabled and combatConfig.autoNextTarget then acquireNewTarget(true) end end
 	refreshPlayerDropdowns()
 end)
 
