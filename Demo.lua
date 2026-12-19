@@ -20,6 +20,38 @@ end
 
 local envTable = getEnvTable()
 
+local function httpGet(url)
+	local ok, res = pcall(function()
+		return game:HttpGet(url)
+	end)
+	if ok and type(res) == "string" and #res > 0 then
+		return res
+	end
+
+	local req = (type(request) == "function" and request)
+		or (type(http_request) == "function" and http_request)
+		or (type(http) == "table" and type(http.request) == "function" and http.request)
+		or (type(syn) == "table" and type(syn.request) == "function" and syn.request)
+
+	if req then
+		local rOk, rRes = pcall(function()
+			return req({ Url = url, Method = "GET" })
+		end)
+		if rOk and type(rRes) == "table" and type(rRes.Body) == "string" and #rRes.Body > 0 then
+			return rRes.Body
+		end
+	end
+
+	local gOk, gRes = pcall(function()
+		return HttpService:GetAsync(url)
+	end)
+	if gOk and type(gRes) == "string" and #gRes > 0 then
+		return gRes
+	end
+
+	error("HttpGet unavailable for: " .. tostring(url))
+end
+
 local LOGO_ASSET_ID = "rbxassetid://87203593621460"
 local PLAYER_THUMB_URL = string.format(
 	"rbxthumb://type=AvatarBust&id=%d&w=420&h=420",
@@ -27,23 +59,33 @@ local PLAYER_THUMB_URL = string.format(
 )
 
 local function loadWindUI()
-	local ok, source = pcall(function()
-		return game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua")
-	end)
-	if not ok or not source or #source < 100 then
-		warn("[HKG] Không thể tải WindUI.")
-		return nil
+	local urls = {
+		"https://github.com/Footagesus/WindUI/releases/latest/download/main.lua",
+		"https://raw.githubusercontent.com/Footagesus/WindUI/main/main.lua",
+	}
+	for _, url in ipairs(urls) do
+		local ok, source = pcall(httpGet, url)
+		if ok and type(source) == "string" and #source > 200 then
+			local fn, compileErr = loadstring(source)
+			if fn then
+				local runOk, ui = pcall(fn)
+				if runOk and type(ui) == "table" then
+					return ui
+				end
+				warn("[HKG] WindUI runtime err: " .. tostring(ui))
+			else
+				warn("[HKG] WindUI compile err: " .. tostring(compileErr))
+			end
+		end
 	end
-	local fn, compileErr = loadstring(source)
-	if not fn then
-		warn("[HKG] Lỗi biên dịch WindUI: " .. tostring(compileErr))
-		return nil
-	end
-	return fn()
+	return nil
 end
 
 local WindUI = loadWindUI()
-if not WindUI then return end
+if not WindUI then
+	warn("[HKG] Không thể tải WindUI.")
+	return
+end
 
 local function getPlayerAvatar(userId, thumbType, thumbSize)
 	local ok, url = pcall(function()
@@ -83,7 +125,7 @@ local uiSettings = {
 	language = "vi",
 	theme = "purple",
 	scalePercent = 100,
-	autoLoadConfig = true
+	autoLoadConfig = false
 }
 
 local THEMES = {
@@ -159,7 +201,7 @@ local LOCALE = {
 		profileDesc = "ID: %d • Tuổi tài khoản: %d ngày • Gói: %s",
 		secStatusEnv = "Trạng thái & Môi trường",
 		statusReadyTitle = "Trạng thái: Sẵn sàng",
-		statusReadyDesc = "HKG Official V2 đang chạy ổn định trên Delta",
+		statusReadyDesc = "HKG Official V2 đang chạy ổn định",
 		statusLiveTitle = "Trạng thái: Ổn định • %s",
 		statusLiveDesc = "FPS: %d • Ping: %d ms • %s",
 		dayPhase = "Ban ngày",
@@ -306,7 +348,7 @@ local LOCALE = {
 		profileDesc = "ID: %d • Account Age: %d days • Membership: %s",
 		secStatusEnv = "Status & Environment",
 		statusReadyTitle = "Status: Ready",
-		statusReadyDesc = "HKG Official V2 is running smoothly on Delta",
+		statusReadyDesc = "HKG Official V2 is running smoothly",
 		statusLiveTitle = "Status: Stable • %s",
 		statusLiveDesc = "FPS: %d • Ping: %d ms • %s",
 		dayPhase = "Day",
@@ -449,19 +491,25 @@ local BASE_WIDTH = 640
 local BASE_HEIGHT = 470
 local BASE_SIDEBAR = 196
 
-local Window = WindUI:CreateWindow({
-	Title = "HKG Official",
-	Icon = LOGO_ASSET_ID,
-	Author = L("windowAuthor"),
-	Folder = "HKG_Official_V2",
-	Theme = THEMES[uiSettings.theme].Name,
-	Transparent = true,
-	Resizable = true,
-	SideBarWidth = BASE_SIDEBAR,
-	Size = UDim2.fromOffset(BASE_WIDTH, BASE_HEIGHT),
-	HideSearchBar = true,
-	Acrylic = true,
-})
+local okWin, Window = pcall(function()
+	return WindUI:CreateWindow({
+		Title = "HKG Official",
+		Icon = LOGO_ASSET_ID,
+		Author = L("windowAuthor"),
+		Folder = "HKG_Official_V2",
+		Theme = "Dark",
+		Transparent = true,
+		Resizable = true,
+		SideBarWidth = BASE_SIDEBAR,
+		Size = UDim2.fromOffset(BASE_WIDTH, BASE_HEIGHT),
+		HideSearchBar = true,
+		Acrylic = false,
+	})
+end)
+if not okWin or not Window then
+	warn("[HKG] CreateWindow lỗi: " .. tostring(Window))
+	return
+end
 
 local function notify(titleText, contentText)
 	pcall(function()
@@ -1867,7 +1915,7 @@ end
 
 local function executeKingsTech()
 	local ok, err = pcall(function()
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/JairoShiLaBu/K1NGTechLatestVersion/refs/heads/main/Obfuscated.lua"))()
+		loadstring(httpGet("https://raw.githubusercontent.com/JairoShiLaBu/K1NGTechLatestVersion/refs/heads/main/Obfuscated.lua"))()
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -1879,7 +1927,7 @@ end
 
 local function executeSuppaTech()
 	local ok, err = pcall(function()
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/alanbeikers9/scripts-ofuzado-actualizado/refs/heads/main/tech%20supa.lua"))()
+		loadstring(httpGet("https://raw.githubusercontent.com/alanbeikers9/scripts-ofuzado-actualizado/refs/heads/main/tech%20supa.lua"))()
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -1893,7 +1941,7 @@ local instantLethalUsed = false
 
 local function executeInstantLethal()
 	local ok, err = pcall(function()
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/Cyborg883/InstantLethalRevamp/refs/heads/main/Protected_6977817281150270.lua"))()
+		loadstring(httpGet("https://raw.githubusercontent.com/Cyborg883/InstantLethalRevamp/refs/heads/main/Protected_6977817281150270.lua"))()
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -1934,7 +1982,7 @@ local function executeInstantTwisted()
 				return string.char(c)
 			end))
 		end
-		loadstring(game:HttpGet(d(encoded)))()
+		loadstring(httpGet(d(encoded)))()
 	end)
 	task.delay(1, function()
 		instantTwistedRunning = false
@@ -1954,7 +2002,7 @@ local sansTickBtn, sansCard
 
 local function executeIchoMoveset()
 	local ok, err = pcall(function()
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/sparksnaps/Ichigo-Moveset-TSB-W.I.P/refs/heads/main/Lua"))()
+		loadstring(httpGet("https://raw.githubusercontent.com/sparksnaps/Ichigo-Moveset-TSB-W.I.P/refs/heads/main/Lua"))()
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -1966,7 +2014,7 @@ end
 
 local function executeGokuMoveset()
 	local ok, err = pcall(function()
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/NetlessScripter/THE-Script/refs/heads/main/Goku%20Finalized"))()
+		loadstring(httpGet("https://raw.githubusercontent.com/NetlessScripter/THE-Script/refs/heads/main/Goku%20Finalized"))()
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -1978,7 +2026,7 @@ end
 
 local function executeNekoSukunaMoveset()
 	local ok, err = pcall(function()
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/sparksnaps/Fem-Sukuna/refs/heads/main/Lua"))()
+		loadstring(httpGet("https://raw.githubusercontent.com/sparksnaps/Fem-Sukuna/refs/heads/main/Lua"))()
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
@@ -1990,7 +2038,7 @@ end
 
 local function executeSansMoveset()
 	local ok, err = pcall(function()
-		loadstring(game:HttpGet("https://pastefy.app/EU9b4abX/raw"))()
+		loadstring(httpGet("https://pastefy.app/EU9b4abX/raw"))()
 	end)
 	if not ok then
 		warn("[HKG] " .. tostring(err))
