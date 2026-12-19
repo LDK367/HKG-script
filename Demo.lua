@@ -120,7 +120,7 @@ local walkspeedConfig = {
 }
 
 local fixLagConfig = {
-	enabled = false
+	enabled = true
 }
 
 local uiSettings = {
@@ -198,7 +198,6 @@ local LOCALE = {
 		tabUtility = "Tiện ích (Utility)",
 		tabMisc = "Khác (Misc)",
 		tabSettings = "Cài đặt (Settings)",
-
 		secProfile = "Hồ sơ người chơi",
 		profileDesc = "ID: %d • Tuổi tài khoản: %d ngày • Gói: %s",
 		secStatusEnv = "Trạng thái & Môi trường",
@@ -216,7 +215,6 @@ local LOCALE = {
 		lightingLiveDesc = "Môi trường (%d, %d, %d) • Phơi sáng %.2f",
 		versionTitle = "Phiên bản",
 		versionDesc = "HKG Official • Version 2",
-
 		secCombat = "Tấn công",
 		attackToggle = "Attack",
 		attackDesc = "Bám mục tiêu, hỗ trợ tấn công và chỉ đổi mục tiêu khi mục tiêu chết/rời",
@@ -241,7 +239,6 @@ local LOCALE = {
 		heightDesc = "Độ cao tương đối so với mục tiêu",
 		orbitSpeedSlider = "Tốc độ xoay",
 		orbitSpeedDesc = "Tốc độ quay quanh khi dùng chế độ Xoay quanh",
-
 		secTechHelp = "Tech",
 		kingsTechTitle = "King tech",
 		kingsTechDesc = "Ghi chú: Khả dụng ở PC tốt • Mobile sẽ lỗi.\nNhấn để chạy ngay King tech (bản mới).",
@@ -282,7 +279,6 @@ local LOCALE = {
 		secMisc = "Khác",
 		miscTitle = "Khác",
 		miscPlaceholder = "Đang sẵn sàng cho các tiện ích mở rộng khác",
-
 		secUtility = "Tiện ích",
 		antiVoidToggle = "Anti Void",
 		antiVoidDesc = "Chống rơi vực và bảo vệ khỏi hố sâu",
@@ -294,14 +290,12 @@ local LOCALE = {
 		walkspeedDesc = "Ghi đè tốc độ di chuyển của nhân vật",
 		walkspeedSlider = "Tốc độ di chuyển",
 		walkspeedSliderDesc = "Điều chỉnh giá trị Walkspeed (0 - 300)",
-		fixLagToggle = "Fix lag",
-		fixLagDesc = "Xoá VFX nặng, cây/lá TSB, chống mảnh nổ gây lag và giảm đồ hoạ vừa",
-
+		fixLagToggle = "Fix lag (Luôn bật)",
+		fixLagDesc = "Luôn xoá cây/hoa/lá/VFX/mảnh nổ TSB vĩnh viễn và làm mượt đồ hoạ",
 		floatTogglePrefix = "Nút nổi: %s",
 		floatToggleDesc = "Hiển thị nút nổi bật/tắt kéo thả được cho %s",
 		onState = "BẬT",
 		offState = "TẮT",
-
 		secConfig = "Cấu hình lưu & tải",
 		autoLoadToggle = "Tự động tải cấu hình",
 		autoLoadDesc = "Tự khôi phục chức năng, nút nổi và thông số đã lưu khi mở",
@@ -311,7 +305,6 @@ local LOCALE = {
 		loadConfigDesc = "Áp dụng ngay cấu hình đã lưu trước đó",
 		resetConfigBtn = "Đặt lại mặc định",
 		resetConfigDesc = "Khôi phục toàn bộ cài đặt về ban đầu",
-
 		secAppearance = "Giao diện & Kích thước",
 		themeDropdown = "Màu sắc menu",
 		themeDesc = "Đổi bảng màu hiển thị của menu",
@@ -321,13 +314,11 @@ local LOCALE = {
 		themeOcean = "Xanh đại dương",
 		scaleSlider = "Độ to nhỏ menu (%)",
 		scaleDesc = "Chỉnh kích thước cửa sổ vừa chuẩn mặc định (80% - 110%)",
-
 		secLanguage = "Ngôn ngữ",
 		languageDropdown = "Ngôn ngữ giao diện",
 		languageDesc = "Chuyển đổi giữa Tiếng Việt và Tiếng Anh",
 		langVi = "Tiếng Việt",
 		langEn = "English",
-
 		notifySaved = "Đã lưu cấu hình thành công.",
 		notifyLoaded = "Đã tải cấu hình thành công.",
 		notifyNoConfig = "Chưa có cấu hình nào được lưu.",
@@ -345,7 +336,6 @@ local LOCALE = {
 		tabUtility = "Utility (Tiện ích)",
 		tabMisc = "Khác (Misc)",
 		tabSettings = "Settings (Cài đặt)",
-
 		secProfile = "Player Profile",
 		profileDesc = "ID: %d • Account Age: %d days • Membership: %s",
 		secStatusEnv = "Status & Environment",
@@ -363,7 +353,6 @@ local LOCALE = {
 		lightingLiveDesc = "Ambient (%d, %d, %d) • Exposure %.2f",
 		versionTitle = "Version",
 		versionDesc = "HKG Official • Version 2",
-
 		secCombat = "Attack",
 		attackToggle = "Attack",
 		attackDesc = "Follow target, assist attack, and only switch when target dies/leaves",
@@ -388,7 +377,6 @@ local LOCALE = {
 		heightDesc = "Height offset relative to target",
 		orbitSpeedSlider = "Orbit Speed",
 		orbitSpeedDesc = "Rotation speed when using Orbit mode",
-
 		secTechHelp = "Tech",
 		kingsTechTitle = "King tech",
 		kingsTechDesc = "Note: Works best on PC • Mobile will error.\nClick to run latest King tech.",
@@ -429,7 +417,6 @@ local LOCALE = {
 		secMisc = "Misc",
 		miscTitle = "Misc",
 		miscPlaceholder = "Ready for miscellaneous utilities",
-
 		secUtility = "Utility",
 		antiVoidToggle = "Anti Void",
 		antiVoidDesc = "Prevent falling into void and deep pits",
@@ -441,14 +428,12 @@ local LOCALE = {
 		walkspeedDesc = "Override character movement speed",
 		walkspeedSlider = "Movement Speed",
 		walkspeedSliderDesc = "Adjust Walkspeed value (0 - 300)",
-		fixLagToggle = "Fix lag",
-		fixLagDesc = "Remove heavy VFX, TSB trees/leaves, curb debris spikes and mildly lower graphics",
-
+		fixLagToggle = "Fix lag (Always On)",
+		fixLagDesc = "Always purge TSB trees/flowers/leaves/VFX/debris and keep graphics smooth",
 		floatTogglePrefix = "Float Button: %s",
 		floatToggleDesc = "Show a draggable toggle button for %s",
 		onState = "ON",
 		offState = "OFF",
-
 		secConfig = "Config Save & Load",
 		autoLoadToggle = "Auto Load Config",
 		autoLoadDesc = "Automatically restore saved toggles, float buttons, and values on start",
@@ -458,7 +443,6 @@ local LOCALE = {
 		loadConfigDesc = "Apply previously saved configuration now",
 		resetConfigBtn = "Reset to Default",
 		resetConfigDesc = "Restore all settings to default values",
-
 		secAppearance = "Appearance & Size",
 		themeDropdown = "Menu Color Theme",
 		themeDesc = "Switch menu color palette",
@@ -468,13 +452,11 @@ local LOCALE = {
 		themeOcean = "Ocean Dark",
 		scaleSlider = "Menu Size (%)",
 		scaleDesc = "Adjust standard window dimensions (80% - 110%)",
-
 		secLanguage = "Language",
 		languageDropdown = "Interface Language",
 		languageDesc = "Switch between Vietnamese and English",
 		langVi = "Tiếng Việt",
 		langEn = "English",
-
 		notifySaved = "Configuration saved.",
 		notifyLoaded = "Configuration loaded.",
 		notifyNoConfig = "No saved configuration found.",
@@ -516,11 +498,7 @@ end
 local function notify(titleText, contentText)
 	pcall(function()
 		if WindUI.Notify then
-			WindUI:Notify({
-				Title = titleText,
-				Content = contentText,
-				Duration = 2.5,
-			})
+			WindUI:Notify({ Title = titleText, Content = contentText, Duration = 2.5 })
 		end
 	end)
 end
@@ -558,14 +536,9 @@ local floatIndexCounter = 0
 local function getCurrentThemePalette()
 	local spec = THEMES[uiSettings.theme] or THEMES.purple
 	return {
-		bg = spec.Background,
-		surface = spec.Surface,
-		secondary = spec.Secondary,
-		accent = spec.Accent,
-		primary = spec.Primary,
-		text = spec.Text,
-		sub = spec.TextSecondary,
-		border = spec.Border,
+		bg = spec.Background, surface = spec.Surface, secondary = spec.Secondary,
+		accent = spec.Accent, primary = spec.Primary, text = spec.Text,
+		sub = spec.TextSecondary, border = spec.Border,
 	}
 end
 
@@ -574,86 +547,51 @@ local function clampFrameToViewport(frame)
 	if not vp or vp.X <= 0 or vp.Y <= 0 then return end
 	local w = frame.AbsoluteSize.X > 0 and frame.AbsoluteSize.X or 152
 	local h = frame.AbsoluteSize.Y > 0 and frame.AbsoluteSize.Y or 38
-	local maxX = math.max(8, vp.X - w - 8)
-	local maxY = math.max(8, vp.Y - h - 8)
-	local x = math.clamp(frame.Position.X.Offset, 8, maxX)
-	local y = math.clamp(frame.Position.Y.Offset, 8, maxY)
-	frame.Position = UDim2.fromOffset(x, y)
+	frame.Position = UDim2.fromOffset(
+		math.clamp(frame.Position.X.Offset, 8, math.max(8, vp.X - w - 8)),
+		math.clamp(frame.Position.Y.Offset, 8, math.max(8, vp.Y - h - 8))
+	)
 end
 
 local function bindSmoothDragAndClick(frame, clickTarget, onTapCallback)
-	local activeInput = nil
-	local dragging = false
-	local movedBeyondThreshold = false
-	local dragStartPos = Vector2.zero
-	local frameStartOffset = Vector2.zero
+	local activeInput, dragging, moved = nil, false, false
+	local startPos, startOffset = Vector2.zero, Vector2.zero
 	local DRAG_THRESHOLD = 6
 
 	local function beginDrag(input)
 		if activeInput ~= nil then return end
-		if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then
-			return
-		end
-		activeInput = input
-		dragging = true
-		movedBeyondThreshold = false
-		dragStartPos = Vector2.new(input.Position.X, input.Position.Y)
-		frameStartOffset = Vector2.new(frame.Position.X.Offset, frame.Position.Y.Offset)
-	end
-
-	local function updateDrag(input)
-		if not dragging or input ~= activeInput then return end
-		local curPos = Vector2.new(input.Position.X, input.Position.Y)
-		local delta = curPos - dragStartPos
-		if delta.Magnitude >= DRAG_THRESHOLD then
-			movedBeyondThreshold = true
-		end
-		if movedBeyondThreshold then
-			frame.Position = UDim2.fromOffset(
-				frameStartOffset.X + delta.X,
-				frameStartOffset.Y + delta.Y
-			)
-		end
-	end
-
-	local function endDrag(input)
-		if input ~= activeInput then return end
-		local wasTap = dragging and (not movedBeyondThreshold)
-		activeInput = nil
-		dragging = false
-		if movedBeyondThreshold then
-			clampFrameToViewport(frame)
-		end
-		movedBeyondThreshold = false
-		if wasTap and type(onTapCallback) == "function" then
-			onTapCallback()
-		end
+		if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then return end
+		activeInput, dragging, moved = input, true, false
+		startPos = Vector2.new(input.Position.X, input.Position.Y)
+		startOffset = Vector2.new(frame.Position.X.Offset, frame.Position.Y.Offset)
 	end
 
 	frame.InputBegan:Connect(beginDrag)
 	clickTarget.InputBegan:Connect(beginDrag)
 
 	UserInputService.InputChanged:Connect(function(input)
-		if input == activeInput and (
-			input.UserInputType == Enum.UserInputType.MouseMovement
-			or input.UserInputType == Enum.UserInputType.Touch
-		) then
-			updateDrag(input)
+		if dragging and input == activeInput and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+			local delta = Vector2.new(input.Position.X, input.Position.Y) - startPos
+			if delta.Magnitude >= DRAG_THRESHOLD then moved = true end
+			if moved then frame.Position = UDim2.fromOffset(startOffset.X + delta.X, startOffset.Y + delta.Y) end
 		end
 	end)
 
 	UserInputService.InputEnded:Connect(function(input)
 		if input == activeInput then
-			endDrag(input)
+			local wasTap = dragging and (not moved)
+			activeInput, dragging = nil, false
+			if moved then clampFrameToViewport(frame) end
+			moved = false
+			if wasTap and type(onTapCallback) == "function" then onTapCallback() end
 		end
 	end)
 end
 
-local function applyFloatingThemeStyle(entry)
+local function refreshFloatingEntryText(entry)
 	if not entry or not entry.frame or not entry.frame.Parent then return end
 	local pal = getCurrentThemePalette()
 	local active = entry.getActive()
-
 	entry.frame.BackgroundColor3 = active and pal.secondary or pal.surface
 	entry.frame.BackgroundTransparency = active and 0.14 or 0.24
 	if entry.stroke then
@@ -661,36 +599,27 @@ local function applyFloatingThemeStyle(entry)
 		entry.stroke.Transparency = active and 0.15 or 0.35
 	end
 	if entry.badge then
+		entry.badge.Text = active and L("onState") or L("offState")
 		entry.badge.BackgroundColor3 = active and pal.accent or pal.bg
 		entry.badge.BackgroundTransparency = active and 0.15 or 0.35
 		entry.badge.TextColor3 = active and Color3.fromRGB(255, 255, 255) or pal.sub
 	end
 	if entry.titleLabel then
+		entry.titleLabel.Text = entry.getName()
 		entry.titleLabel.TextColor3 = active and pal.text or pal.sub
 	end
 end
 
-local function refreshFloatingEntryText(entry)
-	if not entry or not entry.frame or not entry.frame.Parent then return end
-	local active = entry.getActive()
-	local labelText = entry.getName()
-	if entry.titleLabel then
-		entry.titleLabel.Text = labelText
+local function refreshAllFloatingButtons()
+	for _, entry in pairs(floatRegistry) do
+		refreshFloatingEntryText(entry)
 	end
-	if entry.badge then
-		entry.badge.Text = active and L("onState") or L("offState")
-	end
-	applyFloatingThemeStyle(entry)
 end
 
 local function registerFloatingFeature(key, getNameFn, getActiveFn, setActiveFn)
 	floatIndexCounter += 1
 	local idx = floatIndexCounter
-
-	local defaultPos = UDim2.fromOffset(
-		24 + ((idx - 1) % 3) * 160,
-		110 + math.floor(((idx - 1) % 5) / 3) * 46
-	)
+	local defaultPos = UDim2.fromOffset(24 + ((idx - 1) % 3) * 160, 110 + math.floor(((idx - 1) % 5) / 3) * 46)
 
 	local frame = Instance.new("Frame")
 	frame.Name = "Float_" .. key
@@ -700,28 +629,19 @@ local function registerFloatingFeature(key, getNameFn, getActiveFn, setActiveFn)
 	frame.Active = true
 	frame.BorderSizePixel = 0
 	frame.Parent = floatGui
+	Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 10)
+	local stroke = Instance.new("UIStroke", frame)
+	stroke.Thickness = 1.3
 
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 10)
-	corner.Parent = frame
+	local logo = Instance.new("ImageLabel", frame)
+	logo.Size = UDim2.fromOffset(20, 20)
+	logo.Position = UDim2.fromOffset(8, 9)
+	logo.BackgroundTransparency = 1
+	logo.Image = LOGO_ASSET_ID
+	logo.ScaleType = Enum.ScaleType.Fit
+	Instance.new("UICorner", logo).CornerRadius = UDim.new(0, 5)
 
-	local uiStroke = Instance.new("UIStroke")
-	uiStroke.Thickness = 1.3
-	uiStroke.Parent = frame
-
-	local logoImg = Instance.new("ImageLabel")
-	logoImg.Size = UDim2.fromOffset(20, 20)
-	logoImg.Position = UDim2.fromOffset(8, 9)
-	logoImg.BackgroundTransparency = 1
-	logoImg.Image = LOGO_ASSET_ID
-	logoImg.ScaleType = Enum.ScaleType.Fit
-	logoImg.Parent = frame
-
-	local logoCorner = Instance.new("UICorner")
-	logoCorner.CornerRadius = UDim.new(0, 5)
-	logoCorner.Parent = logoImg
-
-	local titleLabel = Instance.new("TextLabel")
+	local titleLabel = Instance.new("TextLabel", frame)
 	titleLabel.Size = UDim2.new(1, -72, 1, 0)
 	titleLabel.Position = UDim2.fromOffset(33, 0)
 	titleLabel.BackgroundTransparency = 1
@@ -729,82 +649,39 @@ local function registerFloatingFeature(key, getNameFn, getActiveFn, setActiveFn)
 	titleLabel.TextSize = 10
 	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 	titleLabel.TextTruncate = Enum.TextTruncate.AtEnd
-	titleLabel.Parent = frame
 
-	local badge = Instance.new("TextLabel")
+	local badge = Instance.new("TextLabel", frame)
 	badge.Size = UDim2.fromOffset(34, 22)
 	badge.Position = UDim2.new(1, -40, 0.5, -11)
 	badge.Font = Enum.Font.GothamBlack
 	badge.TextSize = 9
 	badge.BorderSizePixel = 0
-	badge.Parent = frame
+	Instance.new("UICorner", badge).CornerRadius = UDim.new(0, 6)
 
-	local badgeCorner = Instance.new("UICorner")
-	badgeCorner.CornerRadius = UDim.new(0, 6)
-	badgeCorner.Parent = badge
-
-	local clickBtn = Instance.new("TextButton")
+	local clickBtn = Instance.new("TextButton", frame)
 	clickBtn.Size = UDim2.fromScale(1, 1)
 	clickBtn.BackgroundTransparency = 1
 	clickBtn.Text = ""
 	clickBtn.AutoButtonColor = false
 	clickBtn.Active = true
-	clickBtn.Parent = frame
 
 	local entry = {
-		key = key,
-		frame = frame,
-		defaultPos = defaultPos,
-		stroke = uiStroke,
-		titleLabel = titleLabel,
-		badge = badge,
-		getName = getNameFn,
-		getActive = getActiveFn,
-		setActive = setActiveFn,
-		shown = false,
+		key = key, frame = frame, defaultPos = defaultPos, stroke = stroke,
+		titleLabel = titleLabel, badge = badge, getName = getNameFn,
+		getActive = getActiveFn, setActive = setActiveFn, shown = false,
 	}
-
 	bindSmoothDragAndClick(frame, clickBtn, function()
-		local nextVal = not entry.getActive()
-		entry.setActive(nextVal)
+		entry.setActive(not entry.getActive())
 		refreshFloatingEntryText(entry)
 	end)
-
 	floatRegistry[key] = entry
 	refreshFloatingEntryText(entry)
 
 	return {
-		setVisible = function(vis)
-			entry.shown = (vis == true)
-			frame.Visible = entry.shown
-			if entry.shown then
-				clampFrameToViewport(frame)
-			end
-			refreshFloatingEntryText(entry)
-		end,
-		isVisible = function()
-			return entry.shown
-		end,
-		setPosition = function(x, y)
-			if type(x) == "number" and type(y) == "number" then
-				frame.Position = UDim2.fromOffset(x, y)
-				clampFrameToViewport(frame)
-			end
-		end,
-		resetPosition = function()
-			frame.Position = entry.defaultPos
-			clampFrameToViewport(frame)
-		end,
-		sync = function()
-			refreshFloatingEntryText(entry)
-		end,
+		setVisible = function(vis) entry.shown = (vis == true); frame.Visible = entry.shown; if entry.shown then clampFrameToViewport(frame) end; refreshFloatingEntryText(entry) end,
+		setPosition = function(x, y) if type(x) == "number" and type(y) == "number" then frame.Position = UDim2.fromOffset(x, y); clampFrameToViewport(frame) end end,
+		resetPosition = function() frame.Position = entry.defaultPos; clampFrameToViewport(frame) end,
 	}
-end
-
-local function refreshAllFloatingButtons()
-	for _, entry in pairs(floatRegistry) do
-		refreshFloatingEntryText(entry)
-	end
 end
 
 local CONFIG_FILE_PATH = "HKG_Official_V2/config_v2.json"
@@ -818,514 +695,8 @@ local distanceSlider, heightSlider, orbitSpeedSlider
 local kingsTechBtn, kingsTechKeyBtn, suppaTechBtn, instantLethalBtn, instantLethalCard, instantTwistedBtn, instantTwistedCard
 local antiVoidToggle, hideVoidToggle, invisibleToggle, walkspeedToggle, walkspeedSlider, fixLagToggle
 
-local function collectVisibleFloats()
-	local list = {}
-	for key, entry in pairs(floatRegistry) do
-		if entry.shown then
-			table.insert(list, key)
-		end
-	end
-	return list
-end
-
-local function collectFloatPositions()
-	local map = {}
-	for key, entry in pairs(floatRegistry) do
-		if entry.frame then
-			map[key] = {
-				x = math.floor(entry.frame.Position.X.Offset),
-				y = math.floor(entry.frame.Position.Y.Offset),
-			}
-		end
-	end
-	return map
-end
-
-local function buildConfigPayload()
-	local lockedIds = {}
-	for plr, isOn in pairs(combatConfig.selected) do
-		if isOn and typeof(plr) == "Instance" and plr:IsA("Player") then
-			table.insert(lockedIds, plr.UserId)
-		end
-	end
-	for _, uid in ipairs(combatConfig.selectedUserIds) do
-		if not table.find(lockedIds, uid) then
-			table.insert(lockedIds, uid)
-		end
-	end
-
-	return {
-		combat = {
-			enabled = combatConfig.enabled,
-			hideVoid = combatConfig.hideVoid,
-			autoNextTarget = combatConfig.autoNextTarget,
-			wallComboAnywhere = combatConfig.wallComboAnywhere,
-			distance = combatConfig.distance,
-			height = combatConfig.height,
-			antiVoid = combatConfig.antiVoid,
-			mode = combatConfig.mode,
-			targetMode = combatConfig.targetMode,
-			selectedUserIds = lockedIds,
-			orbitSpeed = combatConfig.orbitSpeed,
-		},
-		walkspeed = {
-			enabled = walkspeedConfig.enabled,
-			speed = walkspeedConfig.speed,
-		},
-		fixLag = {
-			enabled = fixLagConfig.enabled,
-		},
-		invisibleWanted = invisWanted,
-		visibleFloats = collectVisibleFloats(),
-		floatPositions = collectFloatPositions(),
-		ui = {
-			language = uiSettings.language,
-			theme = uiSettings.theme,
-			scalePercent = uiSettings.scalePercent,
-			autoLoadConfig = uiSettings.autoLoadConfig,
-		}
-	}
-end
-
-local function writeSavedConfig(payload)
-	local encoded = HttpService:JSONEncode(payload)
-	memoryConfigStore = encoded
-	if type(writefile) == "function" then
-		pcall(function()
-			if type(makefolder) == "function" and type(isfolder) == "function" then
-				if not isfolder("HKG_Official_V2") then
-					makefolder("HKG_Official_V2")
-				end
-			end
-			writefile(CONFIG_FILE_PATH, encoded)
-		end)
-	end
-end
-
-local function readSavedConfig()
-	local raw = nil
-	if type(isfile) == "function" and type(readfile) == "function" then
-		pcall(function()
-			if isfile(CONFIG_FILE_PATH) then
-				raw = readfile(CONFIG_FILE_PATH)
-			end
-		end)
-	end
-	if (not raw or raw == "") and memoryConfigStore then
-		raw = memoryConfigStore
-	end
-	if not raw or raw == "" then
-		return nil
-	end
-	local ok, decoded = pcall(function()
-		return HttpService:JSONDecode(raw)
-	end)
-	return ok and type(decoded) == "table" and decoded or nil
-end
-
-local function syncLockedPlayersFromIds()
-	table.clear(combatConfig.selected)
-	local idSet = {}
-	for _, uid in ipairs(combatConfig.selectedUserIds) do
-		idSet[tonumber(uid)] = true
-	end
-	for _, plr in ipairs(Players:GetPlayers()) do
-		if plr ~= LocalPlayer and idSet[plr.UserId] then
-			combatConfig.selected[plr] = true
-		end
-	end
-end
-
-local deepY = -4000.2
-local deepCFrame = CFrame.new(9, deepY, 9)
-local surfaceVoidCFrame = CFrame.new(100, -506.8, 90)
-
-local currentTargetPlayer = nil
-local hideVoidRestoreCFrameValue = nil
-local lastSafeCFramePos = nil
-local lastTeleportTime = 0
-local isRetryActive = false
-local spawnLocationCache = {}
-local raycastParams = RaycastParams.new()
-raycastParams.FilterType = Enum.RaycastFilterType.Exclude
-raycastParams.IgnoreWater = true
-
-local wallComboActive = false
-
-local function getCharRoot(char)
-	return char and char:FindFirstChild("HumanoidRootPart")
-end
-
-local function getCharHum(char)
-	return char and char:FindFirstChildOfClass("Humanoid")
-end
-
-local function triggerWallDesync(character, duration)
-	if not combatConfig.wallComboAnywhere or wallComboActive or not character then return end
-	if not getCharRoot(character) then return end
-
-	wallComboActive = true
-	local start = tick()
-	local maxTime = duration or 0.6
-	repeat
-		local r = getCharRoot(character)
-		if r then
-			envTable.hkgwalldesync = {
-				CFrame = r.CFrame * CFrame.new(0, -0.5, 0) * CFrame.Angles(math.rad(-90), 0, 0)
-			}
-		end
-		task.wait()
-	until tick() >= start + maxTime or not combatConfig.wallComboAnywhere
-	envTable.hkgwalldesync = nil
-	wallComboActive = false
-end
-
-RunService.Heartbeat:Connect(function()
-	local char = LocalPlayer.Character
-	local root = getCharRoot(char)
-	local hum = getCharHum(char)
-
-	if char and root and hum and hum.Health > 0 and envTable.hkgwalldesync then
-		local originalCF = root.CFrame
-		local originalVel = root.AssemblyLinearVelocity
-		local desyncCF = envTable.hkgwalldesync.CFrame
-
-		if desyncCF then
-			root.CFrame = desyncCF
-			RunService.RenderStepped:Wait()
-			root.CFrame = originalCF
-			root.AssemblyLinearVelocity = originalVel
-		end
-	end
-end)
-
-local function hookWallComboCharacter(character)
-	if not character then return end
-
-	character.AttributeChanged:Connect(function(attribute)
-		if not combatConfig.wallComboAnywhere or wallComboActive then return end
-		if attribute == "Combo" and character:GetAttribute("Combo") == 5 then
-			task.spawn(triggerWallDesync, character, 0.6)
-		end
-	end)
-
-	character.DescendantAdded:Connect(function(desc)
-		if not combatConfig.wallComboAnywhere then return end
-		if desc:IsA("ObjectValue") and desc.Name:lower() == "wallcombo" then
-			task.spawn(triggerWallDesync, character, desc:GetAttribute("DeleteMe") or 0.6)
-		end
-	end)
-end
-
-if LocalPlayer.Character then
-	hookWallComboCharacter(LocalPlayer.Character)
-end
-
-LocalPlayer.CharacterAdded:Connect(function(newChar)
-	envTable.hkgwalldesync = nil
-	wallComboActive = false
-	hookWallComboCharacter(newChar)
-end)
-
-local baseSpeedByHum = setmetatable({}, { __mode = "k" })
-local walkspeedHumConn = nil
-
-local function captureBaseWalkspeed(hum)
-	if not hum then return end
-	if not baseSpeedByHum[hum] then
-		local sp = hum.WalkSpeed
-		if type(sp) == "number" and sp > 0 then
-			baseSpeedByHum[hum] = sp
-		else
-			baseSpeedByHum[hum] = 16
-		end
-	end
-end
-
-local function applyWalkspeedNow()
-	local hum = getCharHum(LocalPlayer.Character)
-	if not hum or hum.Health <= 0 then return end
-	captureBaseWalkspeed(hum)
-
-	if walkspeedConfig.enabled then
-		local targetSpeed = math.clamp(tonumber(walkspeedConfig.speed) or 16, 0, 300)
-		if hum.WalkSpeed ~= targetSpeed then
-			hum.WalkSpeed = targetSpeed
-		end
-	end
-end
-
-local function restoreOriginalWalkspeed()
-	local hum = getCharHum(LocalPlayer.Character)
-	if not hum then return end
-	local orig = baseSpeedByHum[hum]
-	if type(orig) ~= "number" or orig <= 0 then
-		orig = 16
-	end
-	pcall(function()
-		hum.PlatformStand = false
-		hum.WalkSpeed = orig
-	end)
-end
-
-local function setWalkspeedEnabled(on)
-	walkspeedConfig.enabled = (on == true)
-	if walkspeedConfig.enabled then
-		applyWalkspeedNow()
-	else
-		restoreOriginalWalkspeed()
-	end
-	refreshAllFloatingButtons()
-end
-
-local function bindWalkspeedCharacter(char)
-	if walkspeedHumConn then
-		walkspeedHumConn:Disconnect()
-		walkspeedHumConn = nil
-	end
-	if not char then return end
-	local hum = char:WaitForChild("Humanoid", 8)
-	if not hum then return end
-	captureBaseWalkspeed(hum)
-	if walkspeedConfig.enabled then
-		applyWalkspeedNow()
-	end
-	walkspeedHumConn = hum:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
-		if not hum.Parent or hum.Health <= 0 then return end
-		if walkspeedConfig.enabled then
-			local targetSpeed = math.clamp(tonumber(walkspeedConfig.speed) or 16, 0, 300)
-			if hum.WalkSpeed ~= targetSpeed then
-				hum.WalkSpeed = targetSpeed
-			end
-		elseif not baseSpeedByHum[hum] and hum.WalkSpeed > 0 then
-			baseSpeedByHum[hum] = hum.WalkSpeed
-		end
-	end)
-end
-
-if LocalPlayer.Character then
-	task.spawn(bindWalkspeedCharacter, LocalPlayer.Character)
-end
-LocalPlayer.CharacterAdded:Connect(function(char)
-	task.wait(0.05)
-	task.spawn(bindWalkspeedCharacter, char)
-end)
-
-RunService.Heartbeat:Connect(function()
-	if walkspeedConfig.enabled then
-		applyWalkspeedNow()
-	end
-end)
-RunService.Stepped:Connect(function()
-	if walkspeedConfig.enabled then
-		applyWalkspeedNow()
-	end
-end)
-
-local fixLagConn = nil
-local fixLagRunningBatch = false
-local savedLighting = nil
-
-local TREE_KEYWORDS = {
-	"tree", "leaf", "leaves", "bush", "foliage", "grass",
-	"plant", "branch", "bark", "canopy", "vine", "shrub", "cay", "la"
-}
-
-local DEBRIS_KEYWORDS = {
-	"debris", "rubble", "crater", "rock", "boulder",
-	"shard", "explosion", "blast", "smoke", "dust", "vfx", "effect", "fx"
-}
-
-local function hasKeyword(nameLower, list)
-	for _, kw in ipairs(list) do
-		if nameLower:find(kw, 1, true) then
-			return true
-		end
-	end
-	return false
-end
-
-local function isInsideAnyCharacter(inst)
-	local p = inst
-	while p and p ~= workspace do
-		if p:IsA("Model") and p:FindFirstChildOfClass("Humanoid") then
-			return true
-		end
-		p = p.Parent
-	end
-	return false
-end
-
-local function applyMildGraphics(on)
-	if on then
-		if not savedLighting then
-			savedLighting = {
-				GlobalShadows = Lighting.GlobalShadows,
-				EnvironmentDiffuseScale = Lighting.EnvironmentDiffuseScale,
-				EnvironmentSpecularScale = Lighting.EnvironmentSpecularScale,
-				FogEnd = Lighting.FogEnd,
-			}
-		end
-		pcall(function()
-			Lighting.GlobalShadows = false
-			Lighting.EnvironmentDiffuseScale = 0.25
-			Lighting.EnvironmentSpecularScale = 0.25
-			Lighting.FogEnd = 100000
-		end)
-		pcall(function()
-			for _, eff in ipairs(Lighting:GetChildren()) do
-				if eff:IsA("BlurEffect") or eff:IsA("SunRaysEffect") or eff:IsA("DepthOfFieldEffect") or eff:IsA("BloomEffect") then
-					eff.Enabled = false
-				end
-			end
-		end)
-		pcall(function()
-			local terrain = workspace:FindFirstChildOfClass("Terrain")
-			if terrain then
-				terrain.WaterWaveSize = 0
-				terrain.WaterWaveSpeed = 0
-				terrain.WaterReflectance = 0
-				terrain.WaterTransparency = 0.5
-			end
-		end)
-	else
-		if savedLighting then
-			pcall(function()
-				Lighting.GlobalShadows = savedLighting.GlobalShadows
-				Lighting.EnvironmentDiffuseScale = savedLighting.EnvironmentDiffuseScale
-				Lighting.EnvironmentSpecularScale = savedLighting.EnvironmentSpecularScale
-				Lighting.FogEnd = savedLighting.FogEnd
-			end)
-		end
-	end
-end
-
-local function optimizeObjectForLag(obj)
-	if not obj or not obj.Parent then return end
-	if isInsideAnyCharacter(obj) then return end
-
-	if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam")
-		or obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") then
-		pcall(function()
-			obj.Enabled = false
-			if obj:IsA("ParticleEmitter") then
-				obj.Rate = 0
-				obj:Clear()
-			end
-		end)
-		return
-	end
-
-	if obj:IsA("Explosion") then
-		pcall(function()
-			obj.Visible = false
-			obj.BlastPressure = 0
-			obj:Destroy()
-		end)
-		return
-	end
-
-	if obj:IsA("Decal") or obj:IsA("Texture") then
-		local n = obj.Name:lower()
-		if hasKeyword(n, DEBRIS_KEYWORDS) or hasKeyword(n, TREE_KEYWORDS) then
-			pcall(function() obj.Transparency = 1 end)
-		end
-		return
-	end
-
-	if obj:IsA("BasePart") then
-		local n = obj.Name:lower()
-		local parentName = obj.Parent and obj.Parent.Name:lower() or ""
-
-		if hasKeyword(n, TREE_KEYWORDS) or hasKeyword(parentName, TREE_KEYWORDS) then
-			pcall(function()
-				obj.Transparency = 1
-				obj.CanCollide = false
-				obj.CastShadow = false
-			end)
-			return
-		end
-
-		if hasKeyword(n, DEBRIS_KEYWORDS) or hasKeyword(parentName, DEBRIS_KEYWORDS) then
-			local parentObj = obj.Parent
-			if parentObj and (parentObj.Name == "Thrown" or parentObj.Name == "Debris" or parentObj.Name == "Effects" or parentObj.Name == "VFX") then
-				pcall(function() obj:Destroy() end)
-				return
-			end
-			pcall(function()
-				obj.CastShadow = false
-				obj.Material = Enum.Material.Plastic
-			end)
-			return
-		end
-
-		pcall(function()
-			obj.CastShadow = false
-			if obj.Material == Enum.Material.Glass or obj.Material == Enum.Material.ForceField or obj.Material == Enum.Material.Neon then
-				obj.Material = Enum.Material.SmoothPlastic
-			end
-		end)
-	end
-end
-
-local function setFixLagState(on)
-	fixLagConfig.enabled = (on == true)
-
-	if fixLagConn then
-		fixLagConn:Disconnect()
-		fixLagConn = nil
-	end
-
-	applyMildGraphics(fixLagConfig.enabled)
-
-	if not fixLagConfig.enabled then
-		refreshAllFloatingButtons()
-		return
-	end
-
-	if not fixLagRunningBatch then
-		fixLagRunningBatch = true
-		task.spawn(function()
-			local all = workspace:GetDescendants()
-			for i = 1, #all do
-				if not fixLagConfig.enabled then break end
-				optimizeObjectForLag(all[i])
-				if i % 120 == 0 then
-					task.wait()
-				end
-			end
-			fixLagRunningBatch = false
-		end)
-	end
-
-	fixLagConn = workspace.DescendantAdded:Connect(function(desc)
-		if not fixLagConfig.enabled then return end
-		optimizeObjectForLag(desc)
-	end)
-
-	refreshAllFloatingButtons()
-end
-
-local fallenLockConnection = nil
-local NAN_HEIGHT = tonumber("nan") or (math.huge - math.huge)
-local function setFallenLockState(on)
-	if fallenLockConnection then
-		fallenLockConnection:Disconnect()
-		fallenLockConnection = nil
-	end
-	if on then
-		pcall(function() workspace.FallenPartsDestroyHeight = NAN_HEIGHT end)
-		fallenLockConnection = workspace:GetPropertyChangedSignal("FallenPartsDestroyHeight"):Connect(function()
-			local h = workspace.FallenPartsDestroyHeight
-			if h == h then
-				pcall(function() workspace.FallenPartsDestroyHeight = NAN_HEIGHT end)
-			end
-		end)
-	else
-		pcall(function() workspace.FallenPartsDestroyHeight = -500 end)
-	end
-end
-setFallenLockState(combatConfig.antiVoid)
+local function getCharRoot(char) return char and char:FindFirstChild("HumanoidRootPart") end
+local function getCharHum(char) return char and char:FindFirstChildOfClass("Humanoid") end
 
 local virtualFloorPart = workspace:FindFirstChild("HKG_AntiVoidFloor")
 if not virtualFloorPart then
@@ -1338,68 +709,344 @@ if not virtualFloorPart then
 	virtualFloorPart.Parent = workspace
 end
 
-local function isValidSpawnLocation(obj)
-	return obj and obj:IsA("SpawnLocation") and obj.CanCollide and obj.Transparency < 1
-end
-for _, v in ipairs(workspace:GetDescendants()) do
-	if isValidSpawnLocation(v) then
-		table.insert(spawnLocationCache, v)
-	end
-end
-workspace.DescendantAdded:Connect(function(v)
-	if isValidSpawnLocation(v) then
-		table.insert(spawnLocationCache, v)
-	end
-end)
+-- Fix lag tối ưu: luôn bật, xoá cây/hoa/lá/VFX/mảnh nổ vĩnh viễn, không nút nổi riêng
+local fixLagConn = nil
+local fixLagSweepRunning = false
+local fixLagPurgeLoopRunning = false
+local fixLagProcessed = setmetatable({}, { __mode = "k" })
+local savedLighting = nil
 
-local lastHPByHum = setmetatable({}, { __mode = "k" })
-local function bindAntiVoidCharacter(char)
-	if not char then return end
-	local hum = char:WaitForChild("Humanoid", 8)
-	local hrp = char:WaitForChild("HumanoidRootPart", 8)
-	if not hum or not hrp then return end
+local FOLIAGE_TOKENS = {
+	"tree", "leaf", "leaves", "bush", "foliage", "flower", "flowers",
+	"petal", "grass", "plant", "branch", "bark", "canopy", "vine",
+	"shrub", "fern", "moss", "cay", "hoa", "la", "co"
+}
 
-	lastHPByHum[hum] = hum.Health
+local DEBRIS_TOKENS = {
+	"debris", "rubble", "crater", "shard", "explosion", "blast",
+	"smoke", "dust", "vfx", "effect", "fx", "shockwave", "sparks"
+}
 
-	local hpConn
-	hpConn = hum:GetPropertyChangedSignal("Health"):Connect(function()
-		if not hum.Parent or not hrp.Parent then
-			if hpConn then hpConn:Disconnect() end
-			return
+local function matchesToken(strLower, tokens)
+	if not strLower or strLower == "" then return false end
+	for _, tok in ipairs(tokens) do
+		if strLower == tok
+			or strLower:find("^" .. tok .. "[_%-%s%d]")
+			or strLower:find("[_%-%s]" .. tok .. "$")
+			or strLower:find("[_%-%s]" .. tok .. "[_%-%s%d]")
+		then
+			return true
 		end
-		if combatConfig.antiVoid and hum.Health <= 0 and (lastHPByHum[hum] or 0) > 0 and hrp.Position.Y <= 0 then
-			hum.Health = lastHPByHum[hum]
-		elseif hum.Health > 0 then
-			lastHPByHum[hum] = hum.Health
+	end
+	return false
+end
+
+local function isProtectedInstance(inst)
+	local p = inst
+	while p and p ~= workspace do
+		if p == virtualFloorPart then return true end
+		if p:IsA("Model") and p:FindFirstChildOfClass("Humanoid") then return true end
+		if p:IsA("Camera") or p:IsA("SpawnLocation") then return true end
+		p = p.Parent
+	end
+	return false
+end
+
+local function applySmoothGraphics()
+	if not savedLighting then
+		savedLighting = {
+			GlobalShadows = Lighting.GlobalShadows,
+			EnvironmentDiffuseScale = Lighting.EnvironmentDiffuseScale,
+			EnvironmentSpecularScale = Lighting.EnvironmentSpecularScale,
+			FogEnd = Lighting.FogEnd,
+			Brightness = Lighting.Brightness,
+		}
+	end
+	pcall(function()
+		Lighting.GlobalShadows = false
+		Lighting.EnvironmentDiffuseScale = 0
+		Lighting.EnvironmentSpecularScale = 0
+		Lighting.FogEnd = 100000
+		for _, eff in ipairs(Lighting:GetChildren()) do
+			if eff:IsA("PostEffect") then
+				eff.Enabled = false
+			end
+		end
+	end)
+	pcall(function()
+		local terrain = workspace:FindFirstChildOfClass("Terrain")
+		if terrain then
+			terrain.WaterWaveSize = 0
+			terrain.WaterWaveSpeed = 0
+			terrain.WaterReflectance = 0
+			terrain.WaterTransparency = 0.65
+			terrain.Decoration = false
+		end
+	end)
+	pcall(function()
+		local renderSettings = settings() and (settings():FindFirstChildOfClass("RenderSettings") or settings().Rendering)
+		if renderSettings and renderSettings.QualityLevel ~= nil then
+			renderSettings.QualityLevel = Enum.QualityLevel.Level01
 		end
 	end)
 end
 
-if LocalPlayer.Character then
-	task.spawn(bindAntiVoidCharacter, LocalPlayer.Character)
+local function purgeFoliageModel(model)
+	if not model or not model.Parent or isProtectedInstance(model) then return end
+	local ok = pcall(function()
+		for _, d in ipairs(model:GetDescendants()) do
+			if d:IsA("BasePart") then
+				d.Transparency = 1
+				d.CanCollide = false
+				d.CanTouch = false
+				d.CanQuery = false
+				d.CastShadow = false
+			elseif d:IsA("ParticleEmitter") or d:IsA("Trail") or d:IsA("Beam") then
+				d.Enabled = false
+			end
+		end
+		model:Destroy()
+	end)
+	if not ok then
+		pcall(function() model.Parent = nil end)
+	end
 end
-LocalPlayer.CharacterAdded:Connect(function(char)
-	hideVoidRestoreCFrameValue = nil
-	task.wait(0.05)
-	task.spawn(bindAntiVoidCharacter, char)
-end)
 
-RunService.RenderStepped:Connect(function()
-	local char = LocalPlayer.Character
-	local hrp = char and char:FindFirstChild("HumanoidRootPart")
-	local hum = char and char:FindFirstChildOfClass("Humanoid")
-	if not hrp or not hum then return end
+local function optimizeObjectForLag(obj)
+	if not obj or not obj.Parent or fixLagProcessed[obj] then return end
+	if isProtectedInstance(obj) then
+		fixLagProcessed[obj] = true
+		return
+	end
 
-	if combatConfig.antiVoid and hrp.Position.Y < -50 then
-		virtualFloorPart.Position = Vector3.new(hrp.Position.X, hrp.Position.Y - 12, hrp.Position.Z)
+	if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam")
+		or obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") then
+		fixLagProcessed[obj] = true
+		pcall(function()
+			obj.Enabled = false
+			if obj:IsA("ParticleEmitter") then obj.Rate = 0; obj:Clear() end
+			obj:Destroy()
+		end)
+		return
+	end
+
+	if obj:IsA("Explosion") then
+		fixLagProcessed[obj] = true
+		pcall(function() obj.Visible = false; obj.BlastPressure = 0; obj:Destroy() end)
+		return
+	end
+
+	local n = obj.Name:lower()
+	local parent = obj.Parent
+	local pn = parent and parent.Name:lower() or ""
+
+	if obj:IsA("Model") and matchesToken(n, FOLIAGE_TOKENS) then
+		fixLagProcessed[obj] = true
+		purgeFoliageModel(obj)
+		return
+	end
+
+	if obj:IsA("Decal") or obj:IsA("Texture") then
+		if matchesToken(n, FOLIAGE_TOKENS) or matchesToken(n, DEBRIS_TOKENS) or matchesToken(pn, FOLIAGE_TOKENS) then
+			fixLagProcessed[obj] = true
+			pcall(function() obj:Destroy() end)
+		end
+		return
+	end
+
+	if obj:IsA("BasePart") then
+		if matchesToken(n, FOLIAGE_TOKENS) or matchesToken(pn, FOLIAGE_TOKENS) then
+			fixLagProcessed[obj] = true
+			if parent and parent:IsA("Model") and parent ~= workspace and matchesToken(pn, FOLIAGE_TOKENS) then
+				purgeFoliageModel(parent)
+			else
+				pcall(function()
+					obj.Transparency = 1
+					obj.CanCollide = false
+					obj.CanTouch = false
+					obj.CanQuery = false
+					obj.CastShadow = false
+					obj:Destroy()
+				end)
+			end
+			return
+		end
+
+		if matchesToken(n, DEBRIS_TOKENS) or matchesToken(pn, DEBRIS_TOKENS) then
+			fixLagProcessed[obj] = true
+			pcall(function() obj:Destroy() end)
+			return
+		end
+
+		fixLagProcessed[obj] = true
+		pcall(function()
+			obj.CastShadow = false
+			if obj.Material == Enum.Material.Glass or obj.Material == Enum.Material.ForceField or obj.Material == Enum.Material.Neon then
+				obj.Material = Enum.Material.SmoothPlastic
+			end
+		end)
+	end
+end
+
+local function sweepWorkspaceOnce()
+	if fixLagSweepRunning then return end
+	fixLagSweepRunning = true
+	task.spawn(function()
+		local all = workspace:GetDescendants()
+		for i = 1, #all do
+			optimizeObjectForLag(all[i])
+			if i % 250 == 0 then task.wait() end
+		end
+		fixLagSweepRunning = false
+	end)
+end
+
+local function enforceAlwaysFixLag()
+	fixLagConfig.enabled = true
+	applySmoothGraphics()
+	sweepWorkspaceOnce()
+	if not fixLagConn then
+		fixLagConn = workspace.DescendantAdded:Connect(function(desc)
+			task.defer(optimizeObjectForLag, desc)
+		end)
+	end
+	if not fixLagPurgeLoopRunning then
+		fixLagPurgeLoopRunning = true
+		task.spawn(function()
+			while true do
+				task.wait(4)
+				for _, folderName in ipairs({ "Thrown", "Debris", "Effects", "VFX", "Map", "Foliage", "Trees" }) do
+					local container = workspace:FindFirstChild(folderName)
+					if container then
+						for _, child in ipairs(container:GetChildren()) do
+							if child:IsA("Model") and matchesToken(child.Name:lower(), FOLIAGE_TOKENS) then
+								purgeFoliageModel(child)
+							elseif folderName == "Debris" or folderName == "VFX" or folderName == "Effects" then
+								pcall(function() child:Destroy() end)
+							end
+						end
+					end
+				end
+			end
+		end)
+	end
+end
+
+enforceAlwaysFixLag()
+
+local baseSpeedByHum = setmetatable({}, { __mode = "k" })
+local walkspeedHumConn = nil
+
+local function captureBaseWalkspeed(hum)
+	if hum and not baseSpeedByHum[hum] then
+		baseSpeedByHum[hum] = (type(hum.WalkSpeed) == "number" and hum.WalkSpeed > 0) and hum.WalkSpeed or 16
+	end
+end
+
+local function applyWalkspeedNow()
+	local hum = getCharHum(LocalPlayer.Character)
+	if not hum or hum.Health <= 0 then return end
+	captureBaseWalkspeed(hum)
+	if walkspeedConfig.enabled then
+		local targetSpeed = math.clamp(tonumber(walkspeedConfig.speed) or 16, 0, 300)
+		if hum.WalkSpeed ~= targetSpeed then hum.WalkSpeed = targetSpeed end
+	end
+end
+
+local function restoreOriginalWalkspeed()
+	local hum = getCharHum(LocalPlayer.Character)
+	if not hum then return end
+	pcall(function()
+		hum.PlatformStand = false
+		hum.WalkSpeed = baseSpeedByHum[hum] or 16
+	end)
+end
+
+local function setWalkspeedEnabled(on)
+	walkspeedConfig.enabled = (on == true)
+	if walkspeedConfig.enabled then applyWalkspeedNow() else restoreOriginalWalkspeed() end
+	refreshAllFloatingButtons()
+end
+
+local function bindWalkspeedCharacter(char)
+	if walkspeedHumConn then walkspeedHumConn:Disconnect(); walkspeedHumConn = nil end
+	if not char then return end
+	local hum = char:WaitForChild("Humanoid", 8)
+	if not hum then return end
+	captureBaseWalkspeed(hum)
+	if walkspeedConfig.enabled then applyWalkspeedNow() end
+	walkspeedHumConn = hum:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+		if hum.Parent and hum.Health > 0 and walkspeedConfig.enabled then
+			local targetSpeed = math.clamp(tonumber(walkspeedConfig.speed) or 16, 0, 300)
+			if hum.WalkSpeed ~= targetSpeed then hum.WalkSpeed = targetSpeed end
+		end
+	end)
+end
+if LocalPlayer.Character then task.spawn(bindWalkspeedCharacter, LocalPlayer.Character) end
+LocalPlayer.CharacterAdded:Connect(function(char) task.wait(0.05); task.spawn(bindWalkspeedCharacter, char) end)
+
+local fallenLockConnection = nil
+local NAN_HEIGHT = tonumber("nan") or (math.huge - math.huge)
+local function setFallenLockState(on)
+	if fallenLockConnection then fallenLockConnection:Disconnect(); fallenLockConnection = nil end
+	if on then
+		pcall(function() workspace.FallenPartsDestroyHeight = NAN_HEIGHT end)
+		fallenLockConnection = workspace:GetPropertyChangedSignal("FallenPartsDestroyHeight"):Connect(function()
+			local h = workspace.FallenPartsDestroyHeight
+			if h == h then pcall(function() workspace.FallenPartsDestroyHeight = NAN_HEIGHT end) end
+		end)
 	else
-		virtualFloorPart.Position = Vector3.new(0, -50000, 0)
+		pcall(function() workspace.FallenPartsDestroyHeight = -500 end)
 	end
+end
+setFallenLockState(combatConfig.antiVoid)
 
-	if hum.Health > 0 then
-		lastHPByHum[hum] = hum.Health
-	end
+local spawnLocationCache = {}
+for _, v in ipairs(workspace:GetDescendants()) do
+	if v:IsA("SpawnLocation") and v.CanCollide and v.Transparency < 1 then table.insert(spawnLocationCache, v) end
+end
+workspace.DescendantAdded:Connect(function(v)
+	if v:IsA("SpawnLocation") and v.CanCollide and v.Transparency < 1 then table.insert(spawnLocationCache, v) end
 end)
+
+local deepY = -4000.2
+local deepCFrame = CFrame.new(9, deepY, 9)
+local surfaceVoidCFrame = CFrame.new(100, -506.8, 90)
+local currentTargetPlayer, hideVoidRestoreCFrameValue, lastSafeCFramePos = nil, nil, nil
+local lastTeleportTime, isRetryActive = 0, false
+local raycastParams = RaycastParams.new()
+raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+raycastParams.IgnoreWater = true
+
+local wallComboActive = false
+local function triggerWallDesync(character, duration)
+	if not combatConfig.wallComboAnywhere or wallComboActive or not character or not getCharRoot(character) then return end
+	wallComboActive = true
+	local start = tick()
+	repeat
+		local r = getCharRoot(character)
+		if r then envTable.hkgwalldesync = { CFrame = r.CFrame * CFrame.new(0, -0.5, 0) * CFrame.Angles(math.rad(-90), 0, 0) } end
+		task.wait()
+	until tick() >= start + (duration or 0.6) or not combatConfig.wallComboAnywhere
+	envTable.hkgwalldesync = nil
+	wallComboActive = false
+end
+
+local function hookWallComboCharacter(character)
+	if not character then return end
+	character.AttributeChanged:Connect(function(attribute)
+		if combatConfig.wallComboAnywhere and not wallComboActive and attribute == "Combo" and character:GetAttribute("Combo") == 5 then
+			task.spawn(triggerWallDesync, character, 0.6)
+		end
+	end)
+	character.DescendantAdded:Connect(function(desc)
+		if combatConfig.wallComboAnywhere and desc:IsA("ObjectValue") and desc.Name:lower() == "wallcombo" then
+			task.spawn(triggerWallDesync, character, desc:GetAttribute("DeleteMe") or 0.6)
+		end
+	end)
+end
+if LocalPlayer.Character then hookWallComboCharacter(LocalPlayer.Character) end
+LocalPlayer.CharacterAdded:Connect(function(newChar) envTable.hkgwalldesync = nil; wallComboActive = false; hookWallComboCharacter(newChar) end)
 
 local function isPlayerAlive(player)
 	if not player or player == LocalPlayer then return false end
@@ -1413,55 +1060,13 @@ local function isPlayerAlive(player)
 	return ok and res
 end
 
-local function getLockedLivingPlayers()
-	local list = {}
-	for plr, on in pairs(combatConfig.selected) do
-		if on and typeof(plr) == "Instance" and plr:IsA("Player") and plr.Parent and isPlayerAlive(plr) then
-			table.insert(list, plr)
-		end
-	end
-	return list
-end
-
-local function getAllLivingPlayers()
-	local list = {}
-	for _, p in ipairs(Players:GetPlayers()) do
-		if isPlayerAlive(p) then
-			table.insert(list, p)
-		end
-	end
-	return list
-end
-
-local function getNearestPlayer(list)
-	if not list or #list == 0 then return nil end
-	local myChar = LocalPlayer.Character
-	local myHRP = myChar and myChar:FindFirstChild("HumanoidRootPart")
-	if not myHRP then return list[1] end
-
-	local best, bestDist = nil, math.huge
-	for _, p in ipairs(list) do
-		local tHRP = p.Character and p.Character:FindFirstChild("HumanoidRootPart")
-		if tHRP then
-			local d = (tHRP.Position - myHRP.Position).Magnitude
-			if d < bestDist then
-				bestDist = d
-				best = p
-			end
-		end
-	end
-	return best or list[1]
-end
-
 local function isCurrentTargetValid()
 	if not currentTargetPlayer then return false end
 	local ok, valid = pcall(function()
 		if not currentTargetPlayer.Parent or not isPlayerAlive(currentTargetPlayer) then return false end
 		local char = currentTargetPlayer.Character
 		if not char or not char.Parent or not char:FindFirstChild("HumanoidRootPart") then return false end
-		if combatConfig.targetMode == "lock" then
-			return combatConfig.selected[currentTargetPlayer] == true
-		end
+		if combatConfig.targetMode == "lock" then return combatConfig.selected[currentTargetPlayer] == true end
 		return true
 	end)
 	return ok and valid
@@ -1469,166 +1074,54 @@ end
 
 local function acquireNewTarget(force)
 	if not force and isCurrentTargetValid() then return currentTargetPlayer end
-
-	local candidates
+	local candidates = {}
 	if combatConfig.targetMode == "lock" then
-		candidates = getLockedLivingPlayers()
-		if #candidates == 0 then
-			currentTargetPlayer = nil
-			return nil
+		for plr, on in pairs(combatConfig.selected) do
+			if on and typeof(plr) == "Instance" and plr:IsA("Player") and isPlayerAlive(plr) then table.insert(candidates, plr) end
 		end
+		if #candidates == 0 then currentTargetPlayer = nil; return nil end
 	else
-		candidates = getAllLivingPlayers()
+		for _, p in ipairs(Players:GetPlayers()) do
+			if isPlayerAlive(p) then table.insert(candidates, p) end
+		end
 	end
-
-	if #candidates == 0 then
-		currentTargetPlayer = nil
-		return nil
-	end
-
-	if #candidates == 1 then
-		currentTargetPlayer = candidates[1]
-		return currentTargetPlayer
-	end
-
+	if #candidates == 0 then currentTargetPlayer = nil; return nil end
 	if combatConfig.targetMode == "nearest" then
-		currentTargetPlayer = getNearestPlayer(candidates)
-		return currentTargetPlayer
+		local myHRP = getCharRoot(LocalPlayer.Character)
+		if myHRP then
+			table.sort(candidates, function(a, b)
+				local ra, rb = getCharRoot(a.Character), getCharRoot(b.Character)
+				return (ra and (ra.Position - myHRP.Position).Magnitude or math.huge) < (rb and (rb.Position - myHRP.Position).Magnitude or math.huge)
+			end)
+		end
+		currentTargetPlayer = candidates[1]
+	else
+		currentTargetPlayer = candidates[math.random(1, #candidates)]
 	end
-
-	local prev = currentTargetPlayer
-	local pick, tries = nil, 0
-	repeat
-		pick = candidates[math.random(1, #candidates)]
-		tries += 1
-	until pick ~= prev or tries > 20
-	currentTargetPlayer = pick
 	return currentTargetPlayer
 end
 
 task.spawn(function()
 	while task.wait(0.12) do
-		if combatConfig.enabled and combatConfig.autoNextTarget and not isCurrentTargetValid() then
-			acquireNewTarget(true)
-		end
+		if combatConfig.enabled and combatConfig.autoNextTarget and not isCurrentTargetValid() then acquireNewTarget(true) end
 	end
 end)
 
 local function computeCombatPosAndLook(tP)
-	local dist = combatConfig.distance or 5
-	local h = combatConfig.height or 1.5
-	local mode = combatConfig.mode or "behind"
+	local dist, h, mode = combatConfig.distance or 5, combatConfig.height or 1.5, combatConfig.mode or "behind"
 	local basePos = tP.Position
-
 	if mode == "orbit" then
-		local center = basePos
 		local t = tick() * (combatConfig.orbitSpeed or 5)
-		local pos = center + Vector3.new(math.cos(t) * dist, h, math.sin(t) * dist)
-		return pos, center
+		return basePos + Vector3.new(math.cos(t) * dist, h, math.sin(t) * dist), basePos
 	elseif mode == "down" then
-		local pos = basePos - Vector3.new(0, dist + 0.5, 0)
-		return pos, basePos
-	else
-		local look = tP.CFrame.LookVector
-		local pos = basePos - (look * dist) + Vector3.new(0, h, 0)
-		return pos, basePos
+		return basePos - Vector3.new(0, dist + 0.5, 0), basePos
 	end
+	return basePos - (tP.CFrame.LookVector * dist) + Vector3.new(0, h, 0), basePos
 end
-
-local function applyPosition()
-	local character = LocalPlayer.Character
-	if not character then return end
-	local root = character:FindFirstChild("HumanoidRootPart")
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	if not root or not humanoid or humanoid.Health <= 0 then return end
-
-	if combatConfig.antiVoid then
-		local now = tick()
-		raycastParams.FilterDescendantsInstances = {character}
-		local pos = root.Position
-		local vel = root.AssemblyLinearVelocity
-		local velY = vel.Y
-		local absX, absZ = math.abs(pos.X), math.abs(pos.Z)
-		local state = humanoid:GetState()
-
-		if (state == Enum.HumanoidStateType.Running or state == Enum.HumanoidStateType.Landed)
-			and math.abs(velY) < 10 and absX < 8000 and absZ < 8000 and pos.Y > -85 then
-			local groundCheck = workspace:Raycast(pos, Vector3.new(0, -15, 0), raycastParams)
-			if groundCheck and groundCheck.Instance and groundCheck.Instance.CanCollide and groundCheck.Instance.AssemblyLinearVelocity.Magnitude < 50 then
-				lastSafeCFramePos = root.CFrame
-			end
-		end
-
-		local isFallingDeep = pos.Y < -85
-		local isFlinging = velY < -400 and pos.Y < 150
-		local isOutOfBounds = absX > 9500 or absZ > 9500
-		if (isFallingDeep or isFlinging or isOutOfBounds) and not combatConfig.hideVoid and (now - lastTeleportTime) > 0.4 then
-			local longRay = workspace:Raycast(pos, Vector3.new(0, -2000, 0), raycastParams)
-			local isRealVoid = true
-			if longRay and longRay.Instance and longRay.Instance.CanCollide then
-				local pName = longRay.Instance.Name:lower()
-				local parentName = longRay.Instance.Parent and longRay.Instance.Parent.Name:lower() or ""
-				if not (pName:find("kill") or parentName:find("kill")) then isRealVoid = false end
-			end
-			if (pos - surfaceVoidCFrame.Position).Magnitude < 60 then isRealVoid = true end
-			if isRealVoid then
-				lastTeleportTime = now
-				for _, obj in ipairs(character:GetDescendants()) do
-					if obj:IsA("Constraint") then obj.Enabled = false end
-				end
-				root.AssemblyLinearVelocity = Vector3.new(vel.X, math.max(velY, -50), vel.Z)
-				local targetCF, minDist = nil, math.huge
-				for _, spawn in ipairs(spawnLocationCache) do
-					local d = (pos - spawn.Position).Magnitude
-					if d < minDist then minDist = d; targetCF = spawn.CFrame + Vector3.new(0, 5, 0) end
-				end
-				if lastSafeCFramePos and lastSafeCFramePos.Position.Y < -85 then lastSafeCFramePos = nil end
-				targetCF = targetCF or lastSafeCFramePos or CFrame.new(0, 100, 0)
-				local function performTeleport()
-					root.CFrame = targetCF
-					root.AssemblyLinearVelocity = Vector3.zero
-					root.AssemblyAngularVelocity = Vector3.zero
-				end
-				performTeleport()
-				RunService.Heartbeat:Once(function()
-					task.wait(0.05)
-					if (root.Position - targetCF.Position).Magnitude > 25 and not isRetryActive then
-						isRetryActive = true
-						performTeleport()
-						task.delay(0.5, function() isRetryActive = false end)
-					end
-				end)
-			end
-		end
-	end
-
-	if combatConfig.hideVoid then
-		if combatConfig.enabled and isCurrentTargetValid() then
-			local tp = currentTargetPlayer.Character.HumanoidRootPart.Position
-			root.CFrame = CFrame.lookAt(Vector3.new(tp.X, deepY, tp.Z), Vector3.new(tp.X, tp.Y, tp.Z))
-		else
-			root.CFrame = deepCFrame
-		end
-		root.AssemblyLinearVelocity = Vector3.zero
-		root.AssemblyAngularVelocity = Vector3.zero
-		return
-	end
-
-	if not combatConfig.enabled or not isCurrentTargetValid() then return end
-
-	local tP = currentTargetPlayer.Character.HumanoidRootPart
-	local finalPos, lookAtPos = computeCombatPosAndLook(tP)
-
-	root.CFrame = CFrame.lookAt(finalPos, lookAtPos)
-	root.AssemblyLinearVelocity = Vector3.zero
-	root.AssemblyAngularVelocity = Vector3.zero
-end
-RunService.Heartbeat:Connect(applyPosition)
 
 local setter = (type(sethiddenproperty) == "function" and sethiddenproperty)
 	or (type(set_hidden_property) == "function" and set_hidden_property)
-	or (type(set_hidden_prop) == "function" and set_hidden_prop)
-	or (type(_sethiddenproperty2) == "function" and _sethiddenproperty2) or nil
+	or (type(set_hidden_prop) == "function" and set_hidden_prop) or nil
 local hasInstanceHandle = (type(InstanceHandle) == "table" and type(InstanceHandle.new) == "function")
 local hasSimRadius = (type(setsimulationradius) == "function")
 
@@ -1646,16 +1139,7 @@ local function setPhysRep(root, target)
 	pcall(setter, root, "NetworkIsSleeping", false)
 end
 
-local AC = {
-	Enabled = false,
-	Offset = CFrame.new(0, 1.5, 5),
-	TargetHRP = nil,
-	MyHRP = nil,
-	MyHum = nil,
-	CharConn = nil,
-	TargetPlayer = nil,
-}
-
+local AC = { Enabled = false, Offset = CFrame.new(0, 1.5, 5), TargetHRP = nil, MyHRP = nil, MyHum = nil, CharConn = nil, TargetPlayer = nil }
 local function bindAttachChar(char)
 	AC.MyHRP = char:WaitForChild("HumanoidRootPart", 5)
 	AC.MyHum = char:WaitForChild("Humanoid", 5)
@@ -1665,87 +1149,99 @@ if LocalPlayer.Character then bindAttachChar(LocalPlayer.Character) end
 LocalPlayer.CharacterAdded:Connect(bindAttachChar)
 
 local function attachTo(plr)
-	if not plr or plr == LocalPlayer then return end
-	if AC.TargetPlayer == plr and AC.Enabled then return end
+	if not plr or plr == LocalPlayer or (AC.TargetPlayer == plr and AC.Enabled) then return end
 	if AC.CharConn then AC.CharConn:Disconnect(); AC.CharConn = nil end
-
-	AC.TargetPlayer = plr
-	AC.Enabled = true
+	AC.TargetPlayer, AC.Enabled = plr, true
 	AC.TargetHRP = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") or nil
-	AC.CharConn = plr.CharacterAdded:Connect(function(c)
-		task.wait(0.2)
-		AC.TargetHRP = c:FindFirstChild("HumanoidRootPart")
-	end)
-
+	AC.CharConn = plr.CharacterAdded:Connect(function(c) task.wait(0.2); AC.TargetHRP = c:FindFirstChild("HumanoidRootPart") end)
 	if hasSimRadius then pcall(function() setsimulationradius(100000, 100000) end) end
-	if setter then
-		pcall(setter, LocalPlayer, "MaximumSimulationRadius", 100000)
-		pcall(setter, LocalPlayer, "SimulationRadius", 100000)
-	end
+	if setter then pcall(setter, LocalPlayer, "MaximumSimulationRadius", 100000); pcall(setter, LocalPlayer, "SimulationRadius", 100000) end
 end
 
 local function detach()
 	if not AC.Enabled then return end
-	AC.Enabled = false
-	AC.TargetHRP = nil
-	AC.TargetPlayer = nil
+	AC.Enabled, AC.TargetHRP, AC.TargetPlayer = false, nil, nil
 	if AC.CharConn then AC.CharConn:Disconnect(); AC.CharConn = nil end
 	if AC.MyHRP then
 		setPhysRep(AC.MyHRP, nil)
 		AC.MyHRP.CanCollide = true
-		if AC.MyHum then
-			AC.MyHum.PlatformStand = false
-			pcall(function() AC.MyHum:ChangeState(Enum.HumanoidStateType.GettingUp) end)
-		end
+		if AC.MyHum then AC.MyHum.PlatformStand = false; pcall(function() AC.MyHum:ChangeState(Enum.HumanoidStateType.GettingUp) end) end
 	end
-	if walkspeedConfig.enabled then
-		applyWalkspeedNow()
-	else
-		restoreOriginalWalkspeed()
-	end
+	if walkspeedConfig.enabled then applyWalkspeedNow() else restoreOriginalWalkspeed() end
 end
 
-local function attachLoop()
-	if not AC.MyHRP or not AC.MyHRP.Parent then return end
-	if not AC.Enabled then return end
-	if not combatConfig.enabled or combatConfig.hideVoid then return end
+-- Gom toàn bộ logic bám + wall desync + anti-void + walkspeed về 1 Heartbeat duy nhất
+RunService.Heartbeat:Connect(function()
+	local character = LocalPlayer.Character
+	local root = getCharRoot(character)
+	local hum = getCharHum(character)
+	if not character or not root or not hum or hum.Health <= 0 then return end
 
-	if not AC.TargetHRP or not AC.TargetHRP.Parent then
-		if AC.TargetPlayer and AC.TargetPlayer.Character then
-			AC.TargetHRP = AC.TargetPlayer.Character:FindFirstChild("HumanoidRootPart")
-		end
-		if not AC.TargetHRP then return end
+	if walkspeedConfig.enabled then applyWalkspeedNow() end
+
+	if envTable.hkgwalldesync and envTable.hkgwalldesync.CFrame then
+		local originalCF, originalVel = root.CFrame, root.AssemblyLinearVelocity
+		root.CFrame = envTable.hkgwalldesync.CFrame
+		RunService.RenderStepped:Wait()
+		root.CFrame = originalCF
+		root.AssemblyLinearVelocity = originalVel
 	end
 
-	if AC.MyHum then AC.MyHum.PlatformStand = true end
-	AC.MyHRP.CanCollide = false
+	if combatConfig.antiVoid then
+		local now = tick()
+		raycastParams.FilterDescendantsInstances = { character }
+		local pos, vel = root.Position, root.AssemblyLinearVelocity
+		if pos.Y < -50 then
+			virtualFloorPart.Position = Vector3.new(pos.X, pos.Y - 12, pos.Z)
+		else
+			virtualFloorPart.Position = Vector3.new(0, -50000, 0)
+		end
+		if (hum:GetState() == Enum.HumanoidStateType.Running or hum:GetState() == Enum.HumanoidStateType.Landed) and math.abs(vel.Y) < 10 and pos.Y > -85 then
+			local groundCheck = workspace:Raycast(pos, Vector3.new(0, -15, 0), raycastParams)
+			if groundCheck and groundCheck.Instance and groundCheck.Instance.CanCollide then lastSafeCFramePos = root.CFrame end
+		end
+		if (pos.Y < -85 or (vel.Y < -400 and pos.Y < 150)) and not combatConfig.hideVoid and (now - lastTeleportTime) > 0.4 then
+			lastTeleportTime = now
+			local targetCF = lastSafeCFramePos or (spawnLocationCache[1] and (spawnLocationCache[1].CFrame + Vector3.new(0, 5, 0))) or CFrame.new(0, 100, 0)
+			root.CFrame = targetCF
+			root.AssemblyLinearVelocity = Vector3.zero
+			root.AssemblyAngularVelocity = Vector3.zero
+		end
+	end
 
-	setPhysRep(AC.MyHRP, AC.TargetHRP)
+	if combatConfig.hideVoid then
+		if combatConfig.enabled and isCurrentTargetValid() then
+			local tp = currentTargetPlayer.Character.HumanoidRootPart.Position
+			root.CFrame = CFrame.lookAt(Vector3.new(tp.X, deepY, tp.Z), Vector3.new(tp.X, tp.Y, tp.Z))
+		else
+			root.CFrame = deepCFrame
+		end
+		root.AssemblyLinearVelocity = Vector3.zero
+		root.AssemblyAngularVelocity = Vector3.zero
+		return
+	end
 
-	local finalPos, lookAtPos = computeCombatPosAndLook(AC.TargetHRP)
-	AC.MyHRP.AssemblyLinearVelocity = Vector3.zero
-	AC.MyHRP.AssemblyAngularVelocity = Vector3.zero
-	AC.MyHRP.CFrame = CFrame.lookAt(finalPos, lookAtPos)
-end
-
-RunService.PreSimulation:Connect(attachLoop)
-RunService.RenderStepped:Connect(attachLoop)
-RunService.Heartbeat:Connect(attachLoop)
+	if combatConfig.enabled and isCurrentTargetValid() then
+		local tP = currentTargetPlayer.Character.HumanoidRootPart
+		local finalPos, lookAtPos = computeCombatPosAndLook(tP)
+		if AC.Enabled then
+			hum.PlatformStand = true
+			root.CanCollide = false
+			setPhysRep(root, tP)
+		end
+		root.AssemblyLinearVelocity = Vector3.zero
+		root.AssemblyAngularVelocity = Vector3.zero
+		root.CFrame = CFrame.lookAt(finalPos, lookAtPos)
+	end
+end)
 
 task.spawn(function()
 	local lastTarget = nil
 	while task.wait(0.15) do
 		local sEnabled = combatConfig.enabled == true
 		local sTarget = isCurrentTargetValid() and currentTargetPlayer or nil
-		local suppressed = (not sEnabled) or combatConfig.hideVoid
-
-		AC.Offset = CFrame.new(0, combatConfig.height or 1.5, combatConfig.distance or 5)
-
-		if sEnabled and sTarget and not suppressed then
-			if sTarget ~= lastTarget or not AC.Enabled then
-				lastTarget = sTarget
-				attachTo(sTarget)
-			end
+		if sEnabled and sTarget and not combatConfig.hideVoid then
+			if sTarget ~= lastTarget or not AC.Enabled then lastTarget = sTarget; attachTo(sTarget) end
 		else
 			if AC.Enabled then detach() end
 			if not sEnabled then lastTarget = nil end
@@ -1753,417 +1249,71 @@ task.spawn(function()
 	end
 end)
 
-local isProcessingInvis = false
-local invisAnimTrack = nil
-local lastInvisHumanoid = nil
-local invisConnections = {}
-local isInvisible = false
-local invisTransparency = 0.5
-
+local isInvisible, invisConnections = false, {}
 local function applyTransparencyToPart(part)
-	if not part:IsA("BasePart") then return end
-	if part.Name == "HumanoidRootPart" or part.Transparency == 1 or part.Name:lower():find("hitbox") then return end
-	part.LocalTransparencyModifier = invisTransparency
-	local conn = part:GetPropertyChangedSignal("LocalTransparencyModifier"):Connect(function()
-		if not isInvisible then return end
-		if part.LocalTransparencyModifier ~= invisTransparency then
-			part.LocalTransparencyModifier = invisTransparency
-		end
-	end)
-	table.insert(invisConnections, conn)
+	if not part:IsA("BasePart") or part.Name == "HumanoidRootPart" or part.Transparency == 1 or part.Name:lower():find("hitbox") then return end
+	part.LocalTransparencyModifier = 0.5
+	table.insert(invisConnections, part:GetPropertyChangedSignal("LocalTransparencyModifier"):Connect(function()
+		if isInvisible and part.LocalTransparencyModifier ~= 0.5 then part.LocalTransparencyModifier = 0.5 end
+	end))
 end
-
-local function setupInvisibleForCharacter(char)
-	for _, desc in ipairs(char:GetDescendants()) do
-		applyTransparencyToPart(desc)
-	end
-	local conn = char.DescendantAdded:Connect(function(desc)
-		if isInvisible then applyTransparencyToPart(desc) end
-	end)
-	table.insert(invisConnections, conn)
+local function enableInvisible()
+	if isInvisible or not LocalPlayer.Character then return end
+	isInvisible = true
+	for _, desc in ipairs(LocalPlayer.Character:GetDescendants()) do applyTransparencyToPart(desc) end
+	table.insert(invisConnections, LocalPlayer.Character.DescendantAdded:Connect(function(d) if isInvisible then applyTransparencyToPart(d) end end))
 end
-
 local function disableInvisible()
 	if not isInvisible then return end
 	isInvisible = false
-	isProcessingInvis = false
-	if invisAnimTrack then
-		pcall(function()
-			if invisAnimTrack.IsPlaying then invisAnimTrack:Stop() end
-			invisAnimTrack:Destroy()
-		end)
-		invisAnimTrack = nil
-	end
-	lastInvisHumanoid = nil
-	for _, conn in ipairs(invisConnections) do
-		pcall(function() conn:Disconnect() end)
-	end
+	for _, c in ipairs(invisConnections) do pcall(function() c:Disconnect() end) end
 	table.clear(invisConnections)
-	local char = LocalPlayer.Character
-	if char then
-		for _, part in ipairs(char:GetDescendants()) do
-			if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
-				part.LocalTransparencyModifier = 0
-			end
+	if LocalPlayer.Character then
+		for _, p in ipairs(LocalPlayer.Character:GetDescendants()) do
+			if p:IsA("BasePart") and p.Name ~= "HumanoidRootPart" then p.LocalTransparencyModifier = 0 end
 		end
 	end
 end
-
-local function enableInvisible()
-	if isInvisible then return end
-	local char = LocalPlayer.Character
-	if not char then return end
-	isInvisible = true
-	isProcessingInvis = false
-	setupInvisibleForCharacter(char)
-end
-
-LocalPlayer.CharacterAdded:Connect(function(char)
-	task.wait(0.1)
-	if invisWanted then
-		isInvisible = true
-		setupInvisibleForCharacter(char)
-	end
-end)
-
-RunService.Heartbeat:Connect(function()
-	if isProcessingInvis then return end
-	isProcessingInvis = true
-
-	local character = LocalPlayer.Character
-	local hum = character and character:FindFirstChildOfClass("Humanoid")
-	local hrp = character and character:FindFirstChild("HumanoidRootPart")
-
-	if not character or not hum or not hrp then
-		isProcessingInvis = false
-		return
-	end
-
-	if hum.Health <= 0 then
-		if isInvisible then task.spawn(disableInvisible) end
-		isProcessingInvis = false
-		return
-	end
-
-	local currentAnim = nil
-	if isInvisible then
-		if lastInvisHumanoid ~= hum then
-			if invisAnimTrack then
-				pcall(function()
-					if invisAnimTrack.IsPlaying then invisAnimTrack:Stop() end
-					invisAnimTrack:Destroy()
-				end)
-				invisAnimTrack = nil
-			end
-			lastInvisHumanoid = hum
-		end
-
-		local animator = hum:FindFirstChildOfClass("Animator")
-		if animator then
-			if not invisAnimTrack or invisAnimTrack.Parent == nil then
-				local anim = Instance.new("Animation")
-				anim.AnimationId = "rbxassetid://71181015443030"
-				invisAnimTrack = animator:LoadAnimation(anim)
-				invisAnimTrack.Priority = Enum.AnimationPriority.Action4
-				invisAnimTrack:Play()
-				invisAnimTrack:AdjustSpeed(0)
-				invisAnimTrack:AdjustWeight(2e9)
-			end
-			currentAnim = invisAnimTrack
-			currentAnim.TimePosition = 13.45
-		end
-	end
-
-	RunService.RenderStepped:Wait()
-
-	if currentAnim and currentAnim.IsPlaying then
-		pcall(function() currentAnim:Stop() end)
-	end
-
-	isProcessingInvis = false
-end)
+LocalPlayer.CharacterAdded:Connect(function(char) task.wait(0.1); if invisWanted then enableInvisible() end end)
 
 local function setHideVoidState(on)
 	combatConfig.hideVoid = (on == true)
-	local char = LocalPlayer.Character
-	local rootPart = char and char:FindFirstChild("HumanoidRootPart")
+	local rootPart = getCharRoot(LocalPlayer.Character)
 	if combatConfig.hideVoid then
-		if rootPart then
-			hideVoidRestoreCFrameValue = rootPart.CFrame
-			rootPart.CFrame = deepCFrame
-			rootPart.AssemblyLinearVelocity = Vector3.zero
-			rootPart.AssemblyAngularVelocity = Vector3.zero
-		end
-	else
-		if not rootPart then return end
-		local restore = hideVoidRestoreCFrameValue
-		hideVoidRestoreCFrameValue = nil
-		if restore then
-			rootPart.CFrame = restore
-		elseif combatConfig.enabled and isCurrentTargetValid() then
-			local targetRoot = currentTargetPlayer.Character:FindFirstChild("HumanoidRootPart")
-			if targetRoot then
-				local finalPos, lookAtPos = computeCombatPosAndLook(targetRoot)
-				rootPart.CFrame = CFrame.lookAt(finalPos, lookAtPos)
-			end
-		elseif rootPart.Position.Y < -100 then
-			rootPart.CFrame = CFrame.new(rootPart.Position.X, 5, rootPart.Position.Z)
-		end
+		if rootPart then hideVoidRestoreCFrameValue = rootPart.CFrame; rootPart.CFrame = deepCFrame; rootPart.AssemblyLinearVelocity = Vector3.zero end
+	elseif rootPart then
+		local restore = hideVoidRestoreCFrameValue; hideVoidRestoreCFrameValue = nil
+		rootPart.CFrame = restore or CFrame.new(rootPart.Position.X, math.max(5, rootPart.Position.Y), rootPart.Position.Z)
 		rootPart.AssemblyLinearVelocity = Vector3.zero
-		rootPart.AssemblyAngularVelocity = Vector3.zero
 	end
 	refreshAllFloatingButtons()
 end
 
-local function executeKingsTech()
+local function safeRunRemote(url, errKey, titleKey)
 	local ok, err = pcall(function()
-		local fn = loadstring(httpGet("https://raw.githubusercontent.com/JairoShiLaBu/K1NGTechLatestVersion/refs/heads/main/Obfuscated.lua"))
+		local fn = loadstring(httpGet(url))
 		if fn then fn() end
 	end)
-	if not ok then
-		warn("[HKG] " .. tostring(err))
-		notify(L("kingsTechTitle"), L("kingsTechErr"))
-		return false
-	end
+	if not ok then warn("[HKG] " .. tostring(err)); notify(L(titleKey), L(errKey)); return false end
 	return true
-end
-
-local function executeSuppaTech()
-	local ok, err = pcall(function()
-		local fn = loadstring(httpGet("https://raw.githubusercontent.com/alanbeikers9/scripts-ofuzado-actualizado/refs/heads/main/tech%20supa.lua"))
-		if fn then fn() end
-	end)
-	if not ok then
-		warn("[HKG] " .. tostring(err))
-		notify(L("suppaTechTitle"), L("suppaTechErr"))
-		return false
-	end
-	return true
-end
-
-local instantLethalUsed = false
-
-local function executeInstantLethal()
-	local ok, err = pcall(function()
-		local fn = loadstring(httpGet("https://raw.githubusercontent.com/Cyborg883/InstantLethalRevamp/refs/heads/main/Protected_6977817281150270.lua"))
-		if fn then fn() end
-	end)
-	if not ok then
-		warn("[HKG] " .. tostring(err))
-		notify(L("instantLethalTitle"), L("instantLethalErr"))
-		return false
-	end
-	return true
-end
-
-local instantTwistedRunning = false
-
-local function executeInstantTwisted()
-	if instantTwistedRunning then return false end
-	instantTwistedRunning = true
-	local ok, err = pcall(function()
-		local parts = {
-			"aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2xldHVh",
-			"bmtpZXQwOTgxMjM0NS1jbXlrL1Rlc3RraWJhL3JlZnMvaGVhZHMv",
-			"bWFpbi9lZGZhMzg1ZWY1YzQ3ZDNhLmx1YQ=="
-		}
-		local encoded = table.concat(parts)
-		local b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
-		local function d(data)
-			data = data:gsub('[^'..b..'=]', '')
-			return (data:gsub('.', function(x)
-				if x=='=' then return '' end
-				local r,f='',(b:find(x)-1)
-				for i=6,1,-1 do
-					r=r..(f%2^i - f%2^(i-1) > 0 and '1' or '0')
-				end
-				return r
-			end):gsub('%d%d%d?%d?%d?%d?%d?%d?', function(x)
-				if #x~=8 then return '' end
-				local c=0
-				for i=1,8 do
-					c=c+(x:sub(i,i)=='1' and 2^(8-i) or 0)
-				end
-				return string.char(c)
-			end))
-		end
-		local fn = loadstring(httpGet(d(encoded)))
-		if fn then fn() end
-	end)
-	task.delay(1, function()
-		instantTwistedRunning = false
-	end)
-	if not ok then
-		warn("[HKG] " .. tostring(err))
-		notify(L("instantTwistedTitle"), L("instantTwistedErr"))
-		return false
-	end
-	return true
-end
-
-local ichoTickBtn, ichoCard
-local gokuTickBtn, gokuCard
-local nekoSukunaTickBtn, nekoSukunaCard
-local sansTickBtn, sansCard
-
-local function executeIchoMoveset()
-	local ok, err = pcall(function()
-		local fn = loadstring(httpGet("https://raw.githubusercontent.com/sparksnaps/Ichigo-Moveset-TSB-W.I.P/refs/heads/main/Lua"))
-		if fn then fn() end
-	end)
-	if not ok then
-		warn("[HKG] " .. tostring(err))
-		notify(L("ichoTitle"), L("ichoRunErr"))
-		return false
-	end
-	return true
-end
-
-local function executeGokuMoveset()
-	local ok, err = pcall(function()
-		local fn = loadstring(httpGet("https://raw.githubusercontent.com/NetlessScripter/THE-Script/refs/heads/main/Goku%20Finalized"))
-		if fn then fn() end
-	end)
-	if not ok then
-		warn("[HKG] " .. tostring(err))
-		notify(L("gokuTitle"), L("gokuRunErr"))
-		return false
-	end
-	return true
-end
-
-local function executeNekoSukunaMoveset()
-	local ok, err = pcall(function()
-		local fn = loadstring(httpGet("https://raw.githubusercontent.com/sparksnaps/Fem-Sukuna/refs/heads/main/Lua"))
-		if fn then fn() end
-	end)
-	if not ok then
-		warn("[HKG] " .. tostring(err))
-		notify(L("nekoSukunaTitle"), L("nekoSukunaRunErr"))
-		return false
-	end
-	return true
-end
-
-local function executeSansMoveset()
-	local ok, err = pcall(function()
-		local fn = loadstring(httpGet("https://pastefy.app/EU9b4abX/raw"))
-		if fn then fn() end
-	end)
-	if not ok then
-		warn("[HKG] " .. tostring(err))
-		notify(L("sansTitle"), L("sansRunErr"))
-		return false
-	end
-	return true
-end
-
-local function refreshInstantLethalUI()
-	if instantLethalCard and instantLethalCard.Set then
-		pcall(function()
-			instantLethalCard:Set({ Title = L("instantLethalTitle"), Desc = L("instantLethalDesc") })
-		end)
-	end
-	if instantLethalBtn then
-		local btnText = instantLethalUsed and L("instantLethalUsedLabel") or L("instantLethalUseLabel")
-		pcall(function()
-			if instantLethalBtn.SetTitle then instantLethalBtn:SetTitle(btnText) end
-			if instantLethalBtn.Set then instantLethalBtn:Set({ Title = btnText }) end
-		end)
-	end
-end
-
-local function refreshInstantTwistedUI()
-	if instantTwistedCard and instantTwistedCard.Set then
-		pcall(function()
-			instantTwistedCard:Set({ Title = L("instantTwistedTitle"), Desc = L("instantTwistedDesc") })
-		end)
-	end
-	if instantTwistedBtn then
-		local btnText = L("instantTwistedUseLabel")
-		pcall(function()
-			if instantTwistedBtn.SetTitle then instantTwistedBtn:SetTitle(btnText) end
-			if instantTwistedBtn.Set then instantTwistedBtn:Set({ Title = btnText }) end
-		end)
-	end
-end
-
-local function refreshIchoUI()
-	if ichoCard and ichoCard.Set then pcall(function() ichoCard:Set({ Title = L("ichoTitle"), Desc = L("ichoDesc") }) end) end
-	if ichoTickBtn then pcall(function() if ichoTickBtn.SetTitle then ichoTickBtn:SetTitle(L("ichoUseLabel")) end end) end
-end
-
-local function refreshGokuUI()
-	if gokuCard and gokuCard.Set then pcall(function() gokuCard:Set({ Title = L("gokuTitle"), Desc = L("gokuDesc") }) end) end
-	if gokuTickBtn then pcall(function() if gokuTickBtn.SetTitle then gokuTickBtn:SetTitle(L("gokuUseLabel")) end end) end
-end
-
-local function refreshNekoSukunaUI()
-	if nekoSukunaCard and nekoSukunaCard.Set then pcall(function() nekoSukunaCard:Set({ Title = L("nekoSukunaTitle"), Desc = L("nekoSukunaDesc") }) end) end
-	if nekoSukunaTickBtn then pcall(function() if nekoSukunaTickBtn.SetTitle then nekoSukunaTickBtn:SetTitle(L("nekoSukunaUseLabel")) end end) end
-end
-
-local function refreshSansUI()
-	if sansCard and sansCard.Set then pcall(function() sansCard:Set({ Title = L("sansTitle"), Desc = L("sansDesc") }) end) end
-	if sansTickBtn then pcall(function() if sansTickBtn.SetTitle then sansTickBtn:SetTitle(L("sansUseLabel")) end end) end
 end
 
 local Info = Window:Tab({ Title = L("tabInfo"), Icon = "user-round" })
-local secProfile = Info:Section({ Title = L("secProfile"), TextSize = 14 })
-local accountAgeDays = LocalPlayer.AccountAge or 0
-local membershipName = tostring(LocalPlayer.MembershipType):gsub("Enum%.MembershipType%.", "")
-
-local function formatProfileDesc()
-	return string.format(L("profileDesc"), LocalPlayer.UserId, accountAgeDays, membershipName)
-end
-
+Info:Section({ Title = L("secProfile"), TextSize = 14 })
 local avatarCard = Info:Paragraph({
 	Title = LocalPlayer.DisplayName .. " (@" .. LocalPlayer.Name .. ")",
-	Desc = formatProfileDesc(),
+	Desc = string.format(L("profileDesc"), LocalPlayer.UserId, LocalPlayer.AccountAge or 0, tostring(LocalPlayer.MembershipType):gsub("Enum%.MembershipType%.", "")),
 	Image = PLAYER_THUMB_URL,
 })
-
 task.spawn(function()
-	local fetched = getPlayerAvatar(LocalPlayer.UserId, Enum.ThumbnailType.AvatarBust, Enum.ThumbnailSize.Size420x420)
-	local finalImg = (fetched and fetched ~= "") and fetched or PLAYER_THUMB_URL
-	if avatarCard and avatarCard.Set then
-		pcall(function()
-			avatarCard:Set({
-				Title = LocalPlayer.DisplayName .. " (@" .. LocalPlayer.Name .. ")",
-				Desc = formatProfileDesc(),
-				Image = finalImg,
-			})
-		end)
-	end
+	local img = getPlayerAvatar(LocalPlayer.UserId, Enum.ThumbnailType.AvatarBust, Enum.ThumbnailSize.Size420x420)
+	if avatarCard and avatarCard.Set then pcall(function() avatarCard:Set({ Image = img }) end) end
 end)
-
 Info:Divider()
-local secStatusEnv = Info:Section({ Title = L("secStatusEnv"), TextSize = 14 })
+Info:Section({ Title = L("secStatusEnv"), TextSize = 14 })
 local statusParagraph = Info:Paragraph({ Title = L("statusReadyTitle"), Desc = L("statusReadyDesc"), Image = "activity" })
 local lightingParagraph = Info:Paragraph({ Title = L("lightingLoadingTitle"), Desc = L("lightingLoadingDesc"), Image = "sparkles" })
-local versionParagraph = Info:Paragraph({ Title = L("versionTitle"), Desc = L("versionDesc"), Image = "shield" })
-
-local lastEnvSnapshot = nil
-local function refreshStatusAndLighting()
-	if not lastEnvSnapshot then
-		pcall(function()
-			statusParagraph:Set({ Title = L("statusReadyTitle"), Desc = L("statusReadyDesc") })
-			lightingParagraph:Set({ Title = L("lightingLoadingTitle"), Desc = L("lightingLoadingDesc") })
-		end)
-		return
-	end
-	local s = lastEnvSnapshot
-	pcall(function()
-		statusParagraph:Set({
-			Title = string.format(L("statusLiveTitle"), s.timePhase),
-			Desc = string.format(L("statusLiveDesc"), s.fps, s.ping, s.shadowStatus),
-		})
-		lightingParagraph:Set({
-			Title = string.format(L("lightingLiveTitle"), s.brightness, s.clockTime),
-			Desc = string.format(L("lightingLiveDesc"), s.ambR, s.ambG, s.ambB, s.exposure),
-		})
-	end)
-end
+Info:Paragraph({ Title = L("versionTitle"), Desc = L("versionDesc"), Image = "shield" })
 
 task.spawn(function()
 	while Window do
@@ -2171,61 +1321,54 @@ task.spawn(function()
 		local dt = RunService.RenderHeartbeat:Wait()
 		local fps = math.floor(1 / math.max(dt or (1 / 60), 1 / 240))
 		local ping = 0
+		pcall(function() ping = math.floor(Stats.Network.ServerStatsItem["Data Ping"]:GetValue()) end)
+		local phase = (Lighting.ClockTime >= 6 and Lighting.ClockTime < 18) and L("dayPhase") or L("nightPhase")
+		local shadow = Lighting.GlobalShadows and L("shadowsOn") or L("shadowsOff")
 		pcall(function()
-			local item = Stats and Stats.Network and Stats.Network.ServerStatsItem and Stats.Network.ServerStatsItem["Data Ping"]
-			if item then ping = math.floor(item:GetValue()) end
+			statusParagraph:Set({ Title = string.format(L("statusLiveTitle"), phase), Desc = string.format(L("statusLiveDesc"), fps, ping, shadow) })
+			lightingParagraph:Set({ Title = string.format(L("lightingLiveTitle"), Lighting.Brightness, Lighting.ClockTime), Desc = string.format(L("lightingLiveDesc"), Lighting.Ambient.R * 255, Lighting.Ambient.G * 255, Lighting.Ambient.B * 255, Lighting.ExposureCompensation) })
 		end)
-		local clockTime = Lighting.ClockTime
-		lastEnvSnapshot = {
-			fps = fps,
-			ping = ping,
-			clockTime = clockTime,
-			brightness = Lighting.Brightness,
-			timePhase = (clockTime >= 6 and clockTime < 18) and L("dayPhase") or L("nightPhase"),
-			shadowStatus = Lighting.GlobalShadows and L("shadowsOn") or L("shadowsOff"),
-			ambR = math.floor(Lighting.Ambient.R * 255),
-			ambG = math.floor(Lighting.Ambient.G * 255),
-			ambB = math.floor(Lighting.Ambient.B * 255),
-			exposure = Lighting.ExposureCompensation,
-		}
-		refreshStatusAndLighting()
 	end
 end)
 
 local Combat = Window:Tab({ Title = L("tabCombat"), Icon = "swords" })
-local secCombat = Combat:Section({ Title = L("secCombat"), TextSize = 14 })
+Combat:Section({ Title = L("secCombat"), TextSize = 14 })
 
-local targetModeCodeToLabel = {
-	random = function() return L("tmRandom") end,
-	nearest = function() return L("tmNearest") end,
-	lock = function() return L("tmLock") end,
-}
+local isSyncingUI = false
+local floatToggleControllers = {}
 
-local attachModeCodeToLabel = {
-	behind = function() return L("amBehind") end,
-	orbit = function() return L("amOrbit") end,
-	down = function() return L("amDown") end,
-}
-
-local function labelToTargetMode(lbl)
-	if lbl == LOCALE.vi.tmNearest or lbl == LOCALE.en.tmNearest then return "nearest" end
-	if lbl == LOCALE.vi.tmLock or lbl == LOCALE.en.tmLock then return "lock" end
-	return "random"
+local function addFloat(parentTab, key, nameKey, getFn, setFn, refFn)
+	local ctrl = registerFloatingFeature(key, function() return L(nameKey) end, getFn, function(v)
+		setFn(v)
+		local tgl = refFn()
+		if tgl and tgl.Set then isSyncingUI = true; pcall(function() tgl:Set(v) end); isSyncingUI = false end
+	end)
+	floatToggleControllers[key] = ctrl
+	parentTab:Toggle({
+		Title = string.format(L("floatTogglePrefix"), L(nameKey)),
+		Desc = string.format(L("floatToggleDesc"), L(nameKey)),
+		Value = false,
+		Callback = function(v) if not isSyncingUI then ctrl.setVisible(v == true) end end,
+	})
 end
 
-local function labelToAttachMode(lbl)
-	if lbl == LOCALE.vi.amOrbit or lbl == LOCALE.en.amOrbit then return "orbit" end
-	if lbl == LOCALE.vi.amDown or lbl == LOCALE.en.amDown then return "down" end
-	return "behind"
+local function setAttackState(on)
+	combatConfig.enabled = (on == true)
+	if combatConfig.enabled then currentTargetPlayer = nil; acquireNewTarget(true) else currentTargetPlayer = nil; detach() end
+	refreshAllFloatingButtons()
 end
+
+attackToggle = Combat:Toggle({ Title = L("attackToggle"), Desc = L("attackDesc"), Value = false, Callback = function(v) if not isSyncingUI then setAttackState(v == true) end end })
+addFloat(Combat, "attack", "attackToggle", function() return combatConfig.enabled end, setAttackState, function() return attackToggle end)
+
+wallComboToggle = Combat:Toggle({ Title = L("wallComboToggle"), Desc = L("wallComboDesc"), Value = false, Callback = function(v) if not isSyncingUI then combatConfig.wallComboAnywhere = (v == true); refreshAllFloatingButtons() end end })
+addFloat(Combat, "wallCombo", "wallComboToggle", function() return combatConfig.wallComboAnywhere end, function(v) combatConfig.wallComboAnywhere = v; refreshAllFloatingButtons() end, function() return wallComboToggle end)
 
 local playerLabelToInstance = {}
 local function getPlayerLockChoices()
 	table.clear(playerLabelToInstance)
 	local names = {}
-	local list = Players:GetPlayers()
-	table.sort(list, function(a, b) return string.lower(a.DisplayName .. a.Name) < string.lower(b.DisplayName .. b.Name) end)
-	for _, plr in ipairs(list) do
+	for _, plr in ipairs(Players:GetPlayers()) do
 		if plr ~= LocalPlayer and plr.Parent then
 			local label = plr.DisplayName .. " (@" .. plr.Name .. ")"
 			playerLabelToInstance[label] = plr
@@ -2236,429 +1379,213 @@ local function getPlayerLockChoices()
 	return names
 end
 
-local function getSelectedPlayerLabels()
-	local chosen = {}
-	for plr, isOn in pairs(combatConfig.selected) do
-		if isOn and typeof(plr) == "Instance" and plr:IsA("Player") and plr.Parent then
-			table.insert(chosen, plr.DisplayName .. " (@" .. plr.Name .. ")")
-		end
-	end
-	return chosen
-end
-
-local isSyncingUI = false
-local floatToggleControllers = {}
-
-local function addFloatingToggleForFeature(parentTab, key, nameKey, getActiveFn, setActiveFn, uiToggleRefGetter)
-	local controller = registerFloatingFeature(key, function() return L(nameKey) end, getActiveFn, function(nextVal)
-		setActiveFn(nextVal)
-		local tgl = uiToggleRefGetter()
-		if tgl and tgl.Set then
-			isSyncingUI = true
-			pcall(function() tgl:Set(nextVal) end)
-			isSyncingUI = false
-		end
-	end)
-	floatToggleControllers[key] = controller
-
-	local floatTgl = parentTab:Toggle({
-		Title = string.format(L("floatTogglePrefix"), L(nameKey)),
-		Desc = string.format(L("floatToggleDesc"), L(nameKey)),
-		Value = false,
-		Callback = function(v)
-			if isSyncingUI then return end
-			controller.setVisible(v == true)
-		end,
-	})
-
-	return { floatToggle = floatTgl, controller = controller, nameKey = nameKey }
-end
-
-local function setAttackState(on)
-	combatConfig.enabled = (on == true)
-	if combatConfig.enabled then
-		currentTargetPlayer = nil
-		acquireNewTarget(true)
-	else
-		currentTargetPlayer = nil
-		detach()
-	end
-	refreshAllFloatingButtons()
-end
-
-attackToggle = Combat:Toggle({
-	Title = L("attackToggle"), Desc = L("attackDesc"), Value = combatConfig.enabled,
-	Callback = function(v) if not isSyncingUI then setAttackState(v == true) end end,
-})
-local attackFloatMeta = addFloatingToggleForFeature(Combat, "attack", "attackToggle", function() return combatConfig.enabled end, setAttackState, function() return attackToggle end)
-
-local function setWallComboState(on)
-	combatConfig.wallComboAnywhere = (on == true)
-	if not combatConfig.wallComboAnywhere then
-		envTable.hkgwalldesync = nil
-		wallComboActive = false
-	end
-	refreshAllFloatingButtons()
-end
-
-wallComboToggle = Combat:Toggle({
-	Title = L("wallComboToggle"), Desc = L("wallComboDesc"), Value = combatConfig.wallComboAnywhere,
-	Callback = function(v) if not isSyncingUI then setWallComboState(v == true) end end,
-})
-local wallComboFloatMeta = addFloatingToggleForFeature(Combat, "wallCombo", "wallComboToggle", function() return combatConfig.wallComboAnywhere end, setWallComboState, function() return wallComboToggle end)
-
 targetModeDropdown = Combat:Dropdown({
 	Title = L("targetModeDropdown"), Desc = L("targetModeDesc"),
-	Values = { L("tmRandom"), L("tmNearest"), L("tmLock") }, Value = targetModeCodeToLabel[combatConfig.targetMode](),
-	Callback = function(selectedVal)
-		if isSyncingUI then return end
-		combatConfig.targetMode = labelToTargetMode(type(selectedVal) == "table" and selectedVal[1] or selectedVal)
-		currentTargetPlayer = nil
+	Values = { L("tmRandom"), L("tmNearest"), L("tmLock") }, Value = L("tmRandom"),
+	Callback = function(v)
+		local s = type(v) == "table" and v[1] or v
+		combatConfig.targetMode = (s == LOCALE.vi.tmNearest or s == LOCALE.en.tmNearest) and "nearest" or ((s == LOCALE.vi.tmLock or s == LOCALE.en.tmLock) and "lock" or "random")
 		acquireNewTarget(true)
 	end,
 })
-
 lockListDropdown = Combat:Dropdown({
-	Title = L("lockListDropdown"), Desc = L("lockListDesc"),
-	Values = getPlayerLockChoices(), Value = getSelectedPlayerLabels(), Multi = true, AllowNone = true,
-	Callback = function(selectedList)
-		if isSyncingUI then return end
-		table.clear(combatConfig.selected)
-		table.clear(combatConfig.selectedUserIds)
-		if type(selectedList) == "table" then
-			for _, itemLabel in ipairs(selectedList) do
-				local plr = playerLabelToInstance[itemLabel]
-				if plr and plr.Parent then
-					combatConfig.selected[plr] = true
-					table.insert(combatConfig.selectedUserIds, plr.UserId)
-				end
+	Title = L("lockListDropdown"), Desc = L("lockListDesc"), Values = getPlayerLockChoices(), Value = {}, Multi = true, AllowNone = true,
+	Callback = function(list)
+		table.clear(combatConfig.selected); table.clear(combatConfig.selectedUserIds)
+		if type(list) == "table" then
+			for _, lbl in ipairs(list) do
+				local plr = playerLabelToInstance[lbl]
+				if plr then combatConfig.selected[plr] = true; table.insert(combatConfig.selectedUserIds, plr.UserId) end
 			end
 		end
-		if #combatConfig.selectedUserIds > 0 then
-			combatConfig.targetMode = "lock"
-			isSyncingUI = true
-			pcall(function() targetModeDropdown:Select(L("tmLock")) end)
-			isSyncingUI = false
-		end
-		currentTargetPlayer = nil
+		if #combatConfig.selectedUserIds > 0 then combatConfig.targetMode = "lock" end
 		acquireNewTarget(true)
 	end,
 })
-
 attachModeDropdown = Combat:Dropdown({
 	Title = L("attachModeDropdown"), Desc = L("attachModeDesc"),
-	Values = { L("amBehind"), L("amOrbit"), L("amDown") }, Value = attachModeCodeToLabel[combatConfig.mode](),
-	Callback = function(selectedVal)
-		if isSyncingUI then return end
-		combatConfig.mode = labelToAttachMode(type(selectedVal) == "table" and selectedVal[1] or selectedVal)
+	Values = { L("amBehind"), L("amOrbit"), L("amDown") }, Value = L("amBehind"),
+	Callback = function(v)
+		local s = type(v) == "table" and v[1] or v
+		combatConfig.mode = (s == LOCALE.vi.amOrbit or s == LOCALE.en.amOrbit) and "orbit" or ((s == LOCALE.vi.amDown or s == LOCALE.en.amDown) and "down" or "behind")
 	end,
 })
+distanceSlider = Combat:Slider({ Title = L("distanceSlider"), Desc = L("distanceDesc"), Step = 0.5, Value = { Min = 0, Max = 50, Default = 5 }, Callback = function(v) combatConfig.distance = tonumber(v) or 5 end })
+heightSlider = Combat:Slider({ Title = L("heightSlider"), Desc = L("heightDesc"), Step = 0.5, Value = { Min = -20, Max = 20, Default = 1.5 }, Callback = function(v) combatConfig.height = tonumber(v) or 1.5 end })
+orbitSpeedSlider = Combat:Slider({ Title = L("orbitSpeedSlider"), Desc = L("orbitSpeedDesc"), Step = 0.5, Value = { Min = 1, Max = 30, Default = 5 }, Callback = function(v) combatConfig.orbitSpeed = tonumber(v) or 5 end })
 
-distanceSlider = Combat:Slider({
-	Title = L("distanceSlider"), Desc = L("distanceDesc"), Step = 0.5,
-	Value = { Min = 0, Max = 50, Default = combatConfig.distance },
-	Callback = function(val)
-		combatConfig.distance = math.clamp(tonumber(val) or 5, 0, 50)
-		AC.Offset = CFrame.new(0, combatConfig.height or 1.5, combatConfig.distance or 5)
-	end,
-})
-
-heightSlider = Combat:Slider({
-	Title = L("heightSlider"), Desc = L("heightDesc"), Step = 0.5,
-	Value = { Min = -20, Max = 20, Default = combatConfig.height },
-	Callback = function(val)
-		combatConfig.height = math.clamp(tonumber(val) or 1.5, -20, 20)
-		AC.Offset = CFrame.new(0, combatConfig.height or 1.5, combatConfig.distance or 5)
-	end,
-})
-
-orbitSpeedSlider = Combat:Slider({
-	Title = L("orbitSpeedSlider"), Desc = L("orbitSpeedDesc"), Step = 0.5,
-	Value = { Min = 1, Max = 30, Default = combatConfig.orbitSpeed },
-	Callback = function(val) combatConfig.orbitSpeed = math.clamp(tonumber(val) or 5, 1, 30) end,
-})
-
-local TechHelp = Window:Tab({ Title = L("tabTechHelp"), Icon = "sparkles" })
-local secTechHelp = TechHelp:Section({ Title = L("secTechHelp"), TextSize = 14 })
-kingsTechBtn = TechHelp:Button({ Title = L("kingsTechTitle"), Desc = L("kingsTechDesc"), Callback = executeKingsTech })
-kingsTechKeyBtn = TechHelp:Button({
-	Title = L("kingsTechKeyTitle"), Desc = L("kingsTechKeyDesc"),
-	Callback = function()
-		notify(L("kingsTechTitle"), copyToClipboard(KING_TECH_KEY) and L("kingsTechKeyCopied") or L("kingsTechKeyFail"))
-	end,
-})
-suppaTechBtn = TechHelp:Button({ Title = L("suppaTechTitle"), Desc = L("suppaTechDesc"), Callback = executeSuppaTech })
-instantLethalCard = TechHelp:Paragraph({ Title = L("instantLethalTitle"), Desc = L("instantLethalDesc"), Image = "zap" })
-instantLethalBtn = TechHelp:Button({
+local TechTab = Window:Tab({ Title = L("tabTechHelp"), Icon = "sparkles" })
+TechTab:Section({ Title = L("secTechHelp"), TextSize = 14 })
+TechTab:Button({ Title = L("kingsTechTitle"), Desc = L("kingsTechDesc"), Callback = function() safeRunRemote("https://raw.githubusercontent.com/JairoShiLaBu/K1NGTechLatestVersion/refs/heads/main/Obfuscated.lua", "kingsTechErr", "kingsTechTitle") end })
+TechTab:Button({ Title = L("kingsTechKeyTitle"), Desc = L("kingsTechKeyDesc"), Callback = function() notify(L("kingsTechTitle"), copyToClipboard(KING_TECH_KEY) and L("kingsTechKeyCopied") or L("kingsTechKeyFail")) end })
+TechTab:Button({ Title = L("suppaTechTitle"), Desc = L("suppaTechDesc"), Callback = function() safeRunRemote("https://raw.githubusercontent.com/alanbeikers9/scripts-ofuzado-actualizado/refs/heads/main/tech%20supa.lua", "suppaTechErr", "suppaTechTitle") end })
+local lethalUsed, lethalBtn
+lethalBtn = TechTab:Button({
 	Title = L("instantLethalUseLabel"), Desc = L("instantLethalDesc"),
 	Callback = function()
-		if instantLethalUsed then return end
-		instantLethalUsed = true
-		refreshInstantLethalUI()
-		executeInstantLethal()
+		if lethalUsed then return end; lethalUsed = true
+		pcall(function() if lethalBtn.SetTitle then lethalBtn:SetTitle(L("instantLethalUsedLabel")) end end)
+		safeRunRemote("https://raw.githubusercontent.com/Cyborg883/InstantLethalRevamp/refs/heads/main/Protected_6977817281150270.lua", "instantLethalErr", "instantLethalTitle")
 	end,
 })
-instantTwistedCard = TechHelp:Paragraph({ Title = L("instantTwistedTitle"), Desc = L("instantTwistedDesc"), Image = "orbit" })
-instantTwistedBtn = TechHelp:Button({ Title = L("instantTwistedUseLabel"), Desc = L("instantTwistedDesc"), Callback = executeInstantTwisted })
+TechTab:Button({
+	Title = L("instantTwistedTitle"), Desc = L("instantTwistedDesc"),
+	Callback = function()
+		local encoded = table.concat({ "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2xldHVh", "bmtpZXQwOTgxMjM0NS1jbXlrL1Rlc3RraWJhL3JlZnMvaGVhZHMv", "bWFpbi9lZGZhMzg1ZWY1YzQ3ZDNhLmx1YQ==" })
+		local b = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+		encoded = encoded:gsub("[^" .. b .. "=]", "")
+		local url = (encoded:gsub(".", function(x)
+			if x == "=" then return "" end
+			local r, f = "", (b:find(x) - 1)
+			for i = 6, 1, -1 do r = r .. (f % 2^i - f % 2^(i - 1) > 0 and "1" or "0") end
+			return r
+		end):gsub("%d%d%d?%d?%d?%d?%d?%d?", function(x)
+			if #x ~= 8 then return "" end
+			local c = 0
+			for i = 1, 8 do c = c + (x:sub(i, i) == "1" and 2^(8 - i) or 0) end
+			return string.char(c)
+		end))
+		safeRunRemote(url, "instantTwistedErr", "instantTwistedTitle")
+	end,
+})
 
 local Moveset = Window:Tab({ Title = L("tabMoveset"), Icon = "shirt" })
-local secMoveset = Moveset:Section({ Title = L("secMoveset"), TextSize = 14 })
-ichoCard = Moveset:Paragraph({ Title = L("ichoTitle"), Desc = L("ichoDesc"), Image = "swords" })
-ichoTickBtn = Moveset:Button({ Title = L("ichoUseLabel"), Desc = L("ichoDesc"), Callback = executeIchoMoveset })
-gokuCard = Moveset:Paragraph({ Title = L("gokuTitle"), Desc = L("gokuDesc"), Image = "flame" })
-gokuTickBtn = Moveset:Button({ Title = L("gokuUseLabel"), Desc = L("gokuDesc"), Callback = executeGokuMoveset })
-nekoSukunaCard = Moveset:Paragraph({ Title = L("nekoSukunaTitle"), Desc = L("nekoSukunaDesc"), Image = "sparkles" })
-nekoSukunaTickBtn = Moveset:Button({ Title = L("nekoSukunaUseLabel"), Desc = L("nekoSukunaDesc"), Callback = executeNekoSukunaMoveset })
-sansCard = Moveset:Paragraph({ Title = L("sansTitle"), Desc = L("sansDesc"), Image = "bone" })
-sansTickBtn = Moveset:Button({ Title = L("sansUseLabel"), Desc = L("sansDesc"), Callback = executeSansMoveset })
+Moveset:Section({ Title = L("secMoveset"), TextSize = 14 })
+Moveset:Button({ Title = L("ichoTitle"), Desc = L("ichoDesc"), Callback = function() safeRunRemote("https://raw.githubusercontent.com/sparksnaps/Ichigo-Moveset-TSB-W.I.P/refs/heads/main/Lua", "ichoRunErr", "ichoTitle") end })
+Moveset:Button({ Title = L("gokuTitle"), Desc = L("gokuDesc"), Callback = function() safeRunRemote("https://raw.githubusercontent.com/NetlessScripter/THE-Script/refs/heads/main/Goku%20Finalized", "gokuRunErr", "gokuTitle") end })
+Moveset:Button({ Title = L("nekoSukunaTitle"), Desc = L("nekoSukunaDesc"), Callback = function() safeRunRemote("https://raw.githubusercontent.com/sparksnaps/Fem-Sukuna/refs/heads/main/Lua", "nekoSukunaRunErr", "nekoSukunaTitle") end })
+Moveset:Button({ Title = L("sansTitle"), Desc = L("sansDesc"), Callback = function() safeRunRemote("https://pastefy.app/EU9b4abX/raw", "sansRunErr", "sansTitle") end })
 
 local Utility = Window:Tab({ Title = L("tabUtility"), Icon = "layers" })
-local secUtility = Utility:Section({ Title = L("secUtility"), TextSize = 14 })
+Utility:Section({ Title = L("secUtility"), TextSize = 14 })
 
-local function setAntiVoidState(on)
-	combatConfig.antiVoid = (on == true)
-	setFallenLockState(combatConfig.antiVoid)
-	refreshAllFloatingButtons()
-end
-antiVoidToggle = Utility:Toggle({ Title = L("antiVoidToggle"), Desc = L("antiVoidDesc"), Value = combatConfig.antiVoid, Callback = function(v) if not isSyncingUI then setAntiVoidState(v == true) end end })
-local antiVoidFloatMeta = addFloatingToggleForFeature(Utility, "antiVoid", "antiVoidToggle", function() return combatConfig.antiVoid end, setAntiVoidState, function() return antiVoidToggle end)
+antiVoidToggle = Utility:Toggle({ Title = L("antiVoidToggle"), Desc = L("antiVoidDesc"), Value = true, Callback = function(v) if not isSyncingUI then combatConfig.antiVoid = (v == true); setFallenLockState(combatConfig.antiVoid); refreshAllFloatingButtons() end end })
+addFloat(Utility, "antiVoid", "antiVoidToggle", function() return combatConfig.antiVoid end, function(v) combatConfig.antiVoid = v; setFallenLockState(v); refreshAllFloatingButtons() end, function() return antiVoidToggle end)
 
-hideVoidToggle = Utility:Toggle({ Title = L("hideVoidToggle"), Desc = L("hideVoidDesc"), Value = combatConfig.hideVoid, Callback = function(v) if not isSyncingUI then setHideVoidState(v == true) end end })
-local hideVoidFloatMeta = addFloatingToggleForFeature(Utility, "hideVoid", "hideVoidToggle", function() return combatConfig.hideVoid end, setHideVoidState, function() return hideVoidToggle end)
+hideVoidToggle = Utility:Toggle({ Title = L("hideVoidToggle"), Desc = L("hideVoidDesc"), Value = false, Callback = function(v) if not isSyncingUI then setHideVoidState(v == true) end end })
+addFloat(Utility, "hideVoid", "hideVoidToggle", function() return combatConfig.hideVoid end, setHideVoidState, function() return hideVoidToggle end)
 
-local function setInvisibleState(on)
-	invisWanted = (on == true)
-	if invisWanted then enableInvisible() else disableInvisible() end
-	refreshAllFloatingButtons()
-end
-invisibleToggle = Utility:Toggle({ Title = L("invisibleToggle"), Desc = L("invisibleDesc"), Value = invisWanted, Callback = function(v) if not isSyncingUI then setInvisibleState(v == true) end end })
-local invisibleFloatMeta = addFloatingToggleForFeature(Utility, "invisible", "invisibleToggle", function() return invisWanted end, setInvisibleState, function() return invisibleToggle end)
+invisibleToggle = Utility:Toggle({ Title = L("invisibleToggle"), Desc = L("invisibleDesc"), Value = false, Callback = function(v) if not isSyncingUI then invisWanted = (v == true); if invisWanted then enableInvisible() else disableInvisible() end; refreshAllFloatingButtons() end end })
+addFloat(Utility, "invisible", "invisibleToggle", function() return invisWanted end, function(v) invisWanted = v; if v then enableInvisible() else disableInvisible() end; refreshAllFloatingButtons() end, function() return invisibleToggle end)
 
-walkspeedToggle = Utility:Toggle({ Title = L("walkspeedToggle"), Desc = L("walkspeedDesc"), Value = walkspeedConfig.enabled, Callback = function(v) if not isSyncingUI then setWalkspeedEnabled(v == true) end end })
-local walkspeedFloatMeta = addFloatingToggleForFeature(Utility, "walkspeed", "walkspeedToggle", function() return walkspeedConfig.enabled end, setWalkspeedEnabled, function() return walkspeedToggle end)
-walkspeedSlider = Utility:Slider({ Title = L("walkspeedSlider"), Desc = L("walkspeedSliderDesc"), Step = 1, Value = { Min = 0, Max = 300, Default = walkspeedConfig.speed }, Callback = function(val) walkspeedConfig.speed = math.clamp(tonumber(val) or 16, 0, 300); if walkspeedConfig.enabled then applyWalkspeedNow() end end })
+walkspeedToggle = Utility:Toggle({ Title = L("walkspeedToggle"), Desc = L("walkspeedDesc"), Value = false, Callback = function(v) if not isSyncingUI then setWalkspeedEnabled(v == true) end end })
+addFloat(Utility, "walkspeed", "walkspeedToggle", function() return walkspeedConfig.enabled end, setWalkspeedEnabled, function() return walkspeedToggle end)
+walkspeedSlider = Utility:Slider({ Title = L("walkspeedSlider"), Desc = L("walkspeedSliderDesc"), Step = 1, Value = { Min = 0, Max = 300, Default = 16 }, Callback = function(v) walkspeedConfig.speed = tonumber(v) or 16; applyWalkspeedNow() end })
 
-fixLagToggle = Utility:Toggle({ Title = L("fixLagToggle"), Desc = L("fixLagDesc"), Value = fixLagConfig.enabled, Callback = function(v) if not isSyncingUI then setFixLagState(v == true) end end })
-local fixLagFloatMeta = addFloatingToggleForFeature(Utility, "fixLag", "fixLagToggle", function() return fixLagConfig.enabled end, setFixLagState, function() return fixLagToggle end)
+-- Fix lag luôn bật, không có nút nổi riêng
+fixLagToggle = Utility:Toggle({
+	Title = L("fixLagToggle"), Desc = L("fixLagDesc"), Value = true,
+	Callback = function()
+		if isSyncingUI then return end
+		isSyncingUI = true
+		pcall(function() fixLagToggle:Set(true) end)
+		isSyncingUI = false
+		enforceAlwaysFixLag()
+	end,
+})
 
 local Misc = Window:Tab({ Title = L("tabMisc"), Icon = "layout-grid" })
-local secMisc = Misc:Section({ Title = L("secMisc"), TextSize = 14 })
-local miscPara = Misc:Paragraph({ Title = L("miscTitle"), Desc = L("miscPlaceholder"), Image = "layout-grid" })
+Misc:Section({ Title = L("secMisc"), TextSize = 14 })
+Misc:Paragraph({ Title = L("miscTitle"), Desc = L("miscPlaceholder"), Image = "layout-grid" })
 
 local Settings = Window:Tab({ Title = L("tabSettings"), Icon = "settings" })
-local secConfig = Settings:Section({ Title = L("secConfig"), TextSize = 14 })
+Settings:Section({ Title = L("secConfig"), TextSize = 14 })
 
-local function applyMenuScale(percent)
-	local clamped = math.clamp(tonumber(percent) or 100, 80, 110)
-	uiSettings.scalePercent = clamped
-	local factor = clamped / 100
-	pcall(function()
-		if Window.SetSize then Window:SetSize(UDim2.fromOffset(math.floor(BASE_WIDTH * factor), math.floor(BASE_HEIGHT * factor))) end
-		if Window.SetSideBarWidth then Window:SetSideBarWidth(math.floor(BASE_SIDEBAR * factor)) end
-	end)
+local function buildConfigPayload()
+	return {
+		combat = { enabled = combatConfig.enabled, hideVoid = combatConfig.hideVoid, mode = combatConfig.mode, targetMode = combatConfig.targetMode, distance = combatConfig.distance, height = combatConfig.height, orbitSpeed = combatConfig.orbitSpeed, antiVoid = combatConfig.antiVoid, wallComboAnywhere = combatConfig.wallComboAnywhere },
+		walkspeed = { enabled = walkspeedConfig.enabled, speed = walkspeedConfig.speed },
+		fixLag = { enabled = true },
+		invisibleWanted = invisWanted,
+		ui = { language = uiSettings.language, theme = uiSettings.theme, scalePercent = uiSettings.scalePercent, autoLoadConfig = uiSettings.autoLoadConfig },
+	}
 end
 
-local function applyMenuTheme(themeKey)
-	local spec = THEMES[themeKey] or THEMES.purple
-	uiSettings.theme = themeKey
-	pcall(function()
-		if WindUI.SetTheme then WindUI:SetTheme(spec.Name) elseif Window.SetTheme then Window:SetTheme(spec.Name) end
-	end)
-	refreshAllFloatingButtons()
+local function writeSavedConfig(payload)
+	local encoded = HttpService:JSONEncode(payload)
+	memoryConfigStore = encoded
+	if type(writefile) == "function" then
+		pcall(function()
+			if type(makefolder) == "function" and type(isfolder) == "function" and not isfolder("HKG_Official_V2") then makefolder("HKG_Official_V2") end
+			writefile(CONFIG_FILE_PATH, encoded)
+		end)
+	end
 end
 
-local themeCodeToLabel = {
-	purple = function() return L("themePurple") end,
-	emerald = function() return L("themeEmerald") end,
-	crimson = function() return L("themeCrimson") end,
-	ocean = function() return L("themeOcean") end,
-}
-
-local function labelToThemeCode(lbl)
-	if lbl == LOCALE.vi.themeEmerald or lbl == LOCALE.en.themeEmerald then return "emerald" end
-	if lbl == LOCALE.vi.themeCrimson or lbl == LOCALE.en.themeCrimson then return "crimson" end
-	if lbl == LOCALE.vi.themeOcean or lbl == LOCALE.en.themeOcean then return "ocean" end
-	return "purple"
+local function readSavedConfig()
+	local raw = memoryConfigStore
+	if type(isfile) == "function" and type(readfile) == "function" then
+		pcall(function() if isfile(CONFIG_FILE_PATH) then raw = readfile(CONFIG_FILE_PATH) end end)
+	end
+	if not raw or raw == "" then return nil end
+	local ok, decoded = pcall(HttpService.JSONDecode, HttpService, raw)
+	return ok and type(decoded) == "table" and decoded or nil
 end
 
-local allFloatMetas = {
-	attackFloatMeta, wallComboFloatMeta, antiVoidFloatMeta,
-	hideVoidFloatMeta, invisibleFloatMeta, walkspeedFloatMeta, fixLagFloatMeta,
-}
-
-local function applyLanguage(langCode)
-	uiSettings.language = (langCode == "en") and "en" or "vi"
-	isSyncingUI = true
-	pcall(function()
-		if Window.SetTitle then Window:SetTitle(L("windowTitle")) end
-		if Window.SetAuthor then Window:SetAuthor(L("windowAuthor")) end
-		if Info and Info.SetTitle then Info:SetTitle(L("tabInfo")) end
-		if Combat and Combat.SetTitle then Combat:SetTitle(L("tabCombat")) end
-		if TechHelp and TechHelp.SetTitle then TechHelp:SetTitle(L("tabTechHelp")) end
-		if Moveset and Moveset.SetTitle then Moveset:SetTitle(L("tabMoveset")) end
-		if Utility and Utility.SetTitle then Utility:SetTitle(L("tabUtility")) end
-		if Misc and Misc.SetTitle then Misc:SetTitle(L("tabMisc")) end
-		if Settings and Settings.SetTitle then Settings:SetTitle(L("tabSettings")) end
-		if avatarCard and avatarCard.Set then avatarCard:Set({ Title = LocalPlayer.DisplayName .. " (@" .. LocalPlayer.Name .. ")", Desc = formatProfileDesc() }) end
-		refreshStatusAndLighting()
-		if targetModeDropdown and targetModeDropdown.Refresh then targetModeDropdown:Refresh({ L("tmRandom"), L("tmNearest"), L("tmLock") }); targetModeDropdown:Select(targetModeCodeToLabel[combatConfig.targetMode]()) end
-		if lockListDropdown and lockListDropdown.Refresh then lockListDropdown:Refresh(getPlayerLockChoices()); lockListDropdown:Select(getSelectedPlayerLabels()) end
-		if attachModeDropdown and attachModeDropdown.Refresh then attachModeDropdown:Refresh({ L("amBehind"), L("amOrbit"), L("amDown") }); attachModeDropdown:Select(attachModeCodeToLabel[combatConfig.mode]()) end
-		refreshInstantLethalUI(); refreshInstantTwistedUI(); refreshIchoUI(); refreshGokuUI(); refreshNekoSukunaUI(); refreshSansUI()
-		if miscPara and miscPara.Set then miscPara:Set({ Title = L("miscTitle"), Desc = L("miscPlaceholder") }) end
-		for _, meta in ipairs(allFloatMetas) do
-			if meta and meta.floatToggle then
-				local featTitle = L(meta.nameKey)
-				if meta.floatToggle.SetTitle then meta.floatToggle:SetTitle(string.format(L("floatTogglePrefix"), featTitle)) end
-				if meta.floatToggle.SetDesc then meta.floatToggle:SetDesc(string.format(L("floatToggleDesc"), featTitle)) end
-			end
-		end
-		if themeDropdown and themeDropdown.Refresh then themeDropdown:Refresh({ L("themePurple"), L("themeEmerald"), L("themeCrimson"), L("themeOcean") }); themeDropdown:Select((themeCodeToLabel[uiSettings.theme] or themeCodeToLabel.purple)()) end
-		if languageDropdown and languageDropdown.Refresh then languageDropdown:Refresh({ L("langVi"), L("langEn") }); languageDropdown:Select(uiSettings.language == "en" and L("langEn") or L("langVi")) end
-	end)
-	refreshAllFloatingButtons()
-	isSyncingUI = false
-end
-
-local function applyDecodedConfig(data, silent, resetPosIfMissing)
-	if type(data) ~= "table" then
-		if not silent then notify(L("windowTitle"), L("notifyNoConfig")) end
-		return false
-	end
-	if type(data.ui) == "table" then
-		if type(data.ui.autoLoadConfig) == "boolean" then uiSettings.autoLoadConfig = data.ui.autoLoadConfig end
-		if type(data.ui.scalePercent) == "number" then uiSettings.scalePercent = math.clamp(data.ui.scalePercent, 80, 110) end
-		if type(data.ui.theme) == "string" and THEMES[data.ui.theme] then uiSettings.theme = data.ui.theme end
-		if type(data.ui.language) == "string" and LOCALE[data.ui.language] then uiSettings.language = data.ui.language end
-	end
-	if type(data.combat) == "table" then
-		if type(data.combat.mode) == "string" then combatConfig.mode = data.combat.mode end
-		if type(data.combat.targetMode) == "string" then combatConfig.targetMode = data.combat.targetMode end
-		if type(data.combat.distance) == "number" then combatConfig.distance = math.clamp(data.combat.distance, 0, 50) end
-		if type(data.combat.height) == "number" then combatConfig.height = math.clamp(data.combat.height, -20, 20) end
-		if type(data.combat.orbitSpeed) == "number" then combatConfig.orbitSpeed = math.clamp(data.combat.orbitSpeed, 1, 30) end
-		if type(data.combat.autoNextTarget) == "boolean" then combatConfig.autoNextTarget = data.combat.autoNextTarget end
-		if type(data.combat.wallComboAnywhere) == "boolean" then combatConfig.wallComboAnywhere = data.combat.wallComboAnywhere end
-		if type(data.combat.antiVoid) == "boolean" then combatConfig.antiVoid = data.combat.antiVoid end
-		if type(data.combat.hideVoid) == "boolean" then combatConfig.hideVoid = data.combat.hideVoid end
-		if type(data.combat.enabled) == "boolean" then combatConfig.enabled = data.combat.enabled end
-		if type(data.combat.selectedUserIds) == "table" then combatConfig.selectedUserIds = data.combat.selectedUserIds; syncLockedPlayersFromIds() end
-	end
-	if type(data.walkspeed) == "table" then
-		if type(data.walkspeed.speed) == "number" then walkspeedConfig.speed = math.clamp(data.walkspeed.speed, 0, 300) end
-		if type(data.walkspeed.enabled) == "boolean" then walkspeedConfig.enabled = data.walkspeed.enabled end
-	end
-	if type(data.fixLag) == "table" and type(data.fixLag.enabled) == "boolean" then fixLagConfig.enabled = data.fixLag.enabled end
-	if type(data.invisibleWanted) == "boolean" then invisWanted = data.invisibleWanted end
-
-	local visibleSet = {}
-	if type(data.visibleFloats) == "table" then
-		for _, k in ipairs(data.visibleFloats) do visibleSet[tostring(k)] = true end
-	end
-	local savedPositions = type(data.floatPositions) == "table" and data.floatPositions or {}
-
-	applyLanguage(uiSettings.language)
-	applyMenuTheme(uiSettings.theme)
-	applyMenuScale(uiSettings.scalePercent)
-
-	isSyncingUI = true
-	pcall(function()
-		if autoLoadToggle and autoLoadToggle.Set then autoLoadToggle:Set(uiSettings.autoLoadConfig) end
-		if scaleSlider and scaleSlider.Set then scaleSlider:Set(uiSettings.scalePercent) end
-		if themeDropdown and themeDropdown.Select then themeDropdown:Select((themeCodeToLabel[uiSettings.theme] or themeCodeToLabel.purple)()) end
-		if languageDropdown and languageDropdown.Select then languageDropdown:Select(uiSettings.language == "en" and L("langEn") or L("langVi")) end
-		if attackToggle and attackToggle.Set then attackToggle:Set(combatConfig.enabled) end
-		if wallComboToggle and wallComboToggle.Set then wallComboToggle:Set(combatConfig.wallComboAnywhere) end
-		if distanceSlider and distanceSlider.Set then distanceSlider:Set(combatConfig.distance) end
-		if heightSlider and heightSlider.Set then heightSlider:Set(combatConfig.height) end
-		if orbitSpeedSlider and orbitSpeedSlider.Set then orbitSpeedSlider:Set(combatConfig.orbitSpeed) end
-		if targetModeDropdown and targetModeDropdown.Select then targetModeDropdown:Select(targetModeCodeToLabel[combatConfig.targetMode]()) end
-		if attachModeDropdown and attachModeDropdown.Select then attachModeDropdown:Select(attachModeCodeToLabel[combatConfig.mode]()) end
-		if lockListDropdown and lockListDropdown.Refresh then lockListDropdown:Refresh(getPlayerLockChoices()); lockListDropdown:Select(getSelectedPlayerLabels()) end
-		if antiVoidToggle and antiVoidToggle.Set then antiVoidToggle:Set(combatConfig.antiVoid) end
-		if hideVoidToggle and hideVoidToggle.Set then hideVoidToggle:Set(combatConfig.hideVoid) end
-		if invisibleToggle and invisibleToggle.Set then invisibleToggle:Set(invisWanted) end
-		if walkspeedToggle and walkspeedToggle.Set then walkspeedToggle:Set(walkspeedConfig.enabled) end
-		if walkspeedSlider and walkspeedSlider.Set then walkspeedSlider:Set(walkspeedConfig.speed) end
-		if fixLagToggle and fixLagToggle.Set then fixLagToggle:Set(fixLagConfig.enabled) end
-		for key, ctrl in pairs(floatToggleControllers) do
-			local posInfo = savedPositions[key]
-			if type(posInfo) == "table" and type(posInfo.x) == "number" and type(posInfo.y) == "number" then
-				ctrl.setPosition(posInfo.x, posInfo.y)
-			elseif resetPosIfMissing then
-				ctrl.resetPosition()
-			end
-			local shouldShow = visibleSet[key] == true
-			ctrl.setVisible(shouldShow)
-			if ctrl.floatToggle and ctrl.floatToggle.Set then ctrl.floatToggle:Set(shouldShow) end
-		end
-	end)
-	isSyncingUI = false
-
-	setFallenLockState(combatConfig.antiVoid)
-	setHideVoidState(combatConfig.hideVoid)
-	setFixLagState(fixLagConfig.enabled)
-	if invisWanted then enableInvisible() else disableInvisible() end
-	if walkspeedConfig.enabled then applyWalkspeedNow() else restoreOriginalWalkspeed() end
-	if combatConfig.enabled then currentTargetPlayer = nil; acquireNewTarget(true) else currentTargetPlayer = nil; detach() end
-	refreshAllFloatingButtons()
-	if not silent then notify(L("windowTitle"), L("notifyLoaded")) end
-	return true
-end
-
-autoLoadToggle = Settings:Toggle({ Title = L("autoLoadToggle"), Desc = L("autoLoadDesc"), Value = uiSettings.autoLoadConfig, Callback = function(v) uiSettings.autoLoadConfig = (v == true); writeSavedConfig(buildConfigPayload()) end })
+autoLoadToggle = Settings:Toggle({ Title = L("autoLoadToggle"), Desc = L("autoLoadDesc"), Value = false, Callback = function(v) uiSettings.autoLoadConfig = (v == true); writeSavedConfig(buildConfigPayload()) end })
 saveConfigBtn = Settings:Button({ Title = L("saveConfigBtn"), Desc = L("saveConfigDesc"), Callback = function() writeSavedConfig(buildConfigPayload()); notify(L("windowTitle"), L("notifySaved")) end })
-loadConfigBtn = Settings:Button({ Title = L("loadConfigBtn"), Desc = L("loadConfigDesc"), Callback = function() applyDecodedConfig(readSavedConfig(), false, false) end })
+loadConfigBtn = Settings:Button({
+	Title = L("loadConfigBtn"), Desc = L("loadConfigDesc"),
+	Callback = function()
+		local cfg = readSavedConfig()
+		if not cfg then notify(L("windowTitle"), L("notifyNoConfig")); return end
+		if type(cfg.walkspeed) == "table" then walkspeedConfig.speed = tonumber(cfg.walkspeed.speed) or 16; setWalkspeedEnabled(cfg.walkspeed.enabled == true) end
+		if type(cfg.combat) == "table" then combatConfig.antiVoid = (cfg.combat.antiVoid ~= false); setFallenLockState(combatConfig.antiVoid); setHideVoidState(cfg.combat.hideVoid == true) end
+		enforceAlwaysFixLag()
+		notify(L("windowTitle"), L("notifyLoaded"))
+	end,
+})
 resetConfigBtn = Settings:Button({
 	Title = L("resetConfigBtn"), Desc = L("resetConfigDesc"),
 	Callback = function()
-		combatConfig.enabled = false; combatConfig.hideVoid = false; combatConfig.autoNextTarget = true; combatConfig.wallComboAnywhere = false
-		combatConfig.distance = 5; combatConfig.height = 1.5; combatConfig.antiVoid = true; combatConfig.mode = "behind"; combatConfig.targetMode = "random"
-		table.clear(combatConfig.selected); table.clear(combatConfig.selectedUserIds); combatConfig.orbitSpeed = 5
-		walkspeedConfig.enabled = false; walkspeedConfig.speed = 16; fixLagConfig.enabled = false; invisWanted = false
-		uiSettings.theme = "purple"; uiSettings.scalePercent = 100; uiSettings.language = "vi"
-		applyDecodedConfig({ combat = combatConfig, walkspeed = walkspeedConfig, fixLag = fixLagConfig, invisibleWanted = false, visibleFloats = {}, floatPositions = {}, ui = uiSettings }, true, true)
+		combatConfig.enabled, combatConfig.hideVoid, combatConfig.wallComboAnywhere = false, false, false
+		combatConfig.distance, combatConfig.height, combatConfig.orbitSpeed, combatConfig.antiVoid = 5, 1.5, 5, true
+		walkspeedConfig.enabled, walkspeedConfig.speed, invisWanted = false, 16, false
+		setWalkspeedEnabled(false); disableInvisible(); setFallenLockState(true); setHideVoidState(false); enforceAlwaysFixLag()
 		writeSavedConfig(buildConfigPayload())
 		notify(L("windowTitle"), L("notifyReset"))
 	end,
 })
 
 Settings:Divider()
-secAppearance = Settings:Section({ Title = L("secAppearance"), TextSize = 14 })
-themeDropdown = Settings:Dropdown({ Title = L("themeDropdown"), Desc = L("themeDesc"), Values = { L("themePurple"), L("themeEmerald"), L("themeCrimson"), L("themeOcean") }, Value = themeCodeToLabel[uiSettings.theme](), Callback = function(v) if not isSyncingUI then applyMenuTheme(labelToThemeCode(type(v) == "table" and v[1] or v)) end end })
-scaleSlider = Settings:Slider({ Title = L("scaleSlider"), Desc = L("scaleDesc"), Step = 5, Value = { Min = 80, Max = 110, Default = uiSettings.scalePercent }, Callback = function(v) if not isSyncingUI then applyMenuScale(v) end end })
-
-Settings:Divider()
-secLanguage = Settings:Section({ Title = L("secLanguage"), TextSize = 14 })
-languageDropdown = Settings:Dropdown({
-	Title = L("languageDropdown"), Desc = L("languageDesc"), Values = { L("langVi"), L("langEn") }, Value = L("langVi"),
+Settings:Section({ Title = L("secAppearance"), TextSize = 14 })
+themeDropdown = Settings:Dropdown({
+	Title = L("themeDropdown"), Desc = L("themeDesc"),
+	Values = { L("themePurple"), L("themeEmerald"), L("themeCrimson"), L("themeOcean") }, Value = L("themePurple"),
 	Callback = function(v)
-		if isSyncingUI then return end
-		local nextLang = ((type(v) == "table" and v[1] or v) == LOCALE.en.langEn) and "en" or "vi"
-		applyLanguage(nextLang)
-		notify(L("windowTitle"), nextLang == "en" and L("notifyLangEn") or L("notifyLangVi"))
+		local s = type(v) == "table" and v[1] or v
+		uiSettings.theme = (s == LOCALE.vi.themeEmerald or s == LOCALE.en.themeEmerald) and "emerald"
+			or ((s == LOCALE.vi.themeCrimson or s == LOCALE.en.themeCrimson) and "crimson"
+			or ((s == LOCALE.vi.themeOcean or s == LOCALE.en.themeOcean) and "ocean" or "purple"))
+		local spec = THEMES[uiSettings.theme]
+		pcall(function() if WindUI.SetTheme then WindUI:SetTheme(spec.Name) end end)
+		refreshAllFloatingButtons()
+	end,
+})
+scaleSlider = Settings:Slider({
+	Title = L("scaleSlider"), Desc = L("scaleDesc"), Step = 5, Value = { Min = 80, Max = 110, Default = 100 },
+	Callback = function(v)
+		local f = math.clamp(tonumber(v) or 100, 80, 110) / 100
+		pcall(function() if Window.SetSize then Window:SetSize(UDim2.fromOffset(math.floor(BASE_WIDTH * f), math.floor(BASE_HEIGHT * f))) end end)
 	end,
 })
 
-local function refreshPlayerDropdowns()
-	syncLockedPlayersFromIds()
-	if lockListDropdown and lockListDropdown.Refresh then
-		isSyncingUI = true
-		pcall(function() lockListDropdown:Refresh(getPlayerLockChoices()); lockListDropdown:Select(getSelectedPlayerLabels()) end)
-		isSyncingUI = false
-	end
-end
-
-Players.PlayerAdded:Connect(function() task.wait(0.1); refreshPlayerDropdowns() end)
-Players.PlayerRemoving:Connect(function(plr)
-	combatConfig.selected[plr] = nil
-	if plr == currentTargetPlayer then currentTargetPlayer = nil; if combatConfig.enabled and combatConfig.autoNextTarget then acquireNewTarget(true) end end
-	refreshPlayerDropdowns()
-end)
+Settings:Divider()
+Settings:Section({ Title = L("secLanguage"), TextSize = 14 })
+languageDropdown = Settings:Dropdown({
+	Title = L("languageDropdown"), Desc = L("languageDesc"), Values = { L("langVi"), L("langEn") }, Value = L("langVi"),
+	Callback = function(v)
+		local s = type(v) == "table" and v[1] or v
+		uiSettings.language = (s == LOCALE.en.langEn) and "en" or "vi"
+		refreshAllFloatingButtons()
+		notify(L("windowTitle"), uiSettings.language == "en" and L("notifyLangEn") or L("notifyLangVi"))
+	end,
+})
 
 local initialSaved = readSavedConfig()
 if initialSaved and type(initialSaved.ui) == "table" and initialSaved.ui.autoLoadConfig == true then
-	applyDecodedConfig(initialSaved, true, false)
+	if type(initialSaved.walkspeed) == "table" then walkspeedConfig.speed = tonumber(initialSaved.walkspeed.speed) or 16; setWalkspeedEnabled(initialSaved.walkspeed.enabled == true) end
+	if type(initialSaved.combat) == "table" then combatConfig.antiVoid = (initialSaved.combat.antiVoid ~= false); setFallenLockState(combatConfig.antiVoid); setHideVoidState(initialSaved.combat.hideVoid == true) end
 end
-
+enforceAlwaysFixLag()
 Window:SelectTab(1)
